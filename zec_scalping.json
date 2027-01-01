@@ -1,5 +1,5 @@
 {
-  "mirrored_at_utc": "2026-12-31T22:18:29Z",
+  "mirrored_at_utc": "2027-01-01T02:54:15Z",
   "source": "zec-scalping-bridge.forciniti.workers.dev",
   "health": {
     "status": "ok",
@@ -60,13 +60,13 @@
       "dedicated_zec_only": true,
       "secrets_configured": true,
       "last_status": "SENT",
-      "last_attempt_at": "2026-12-30T21:05:19.935Z",
-      "last_sent_at": "2026-12-30T21:05:21.108Z",
+      "last_attempt_at": "2027-01-01T02:11:15.467Z",
+      "last_sent_at": "2027-01-01T02:11:16.077Z",
       "last_http_status": 200,
       "last_error": null
     },
     "last_execution_evaluation": {
-      "evaluated_at": "2026-12-31T22:18:08.000Z",
+      "evaluated_at": "2027-01-01T02:53:08.000Z",
       "symbol": "ZECUSDT",
       "decision": "NO_TRADE",
       "raw_candidate_decision": "NO_TRADE",
@@ -179,17 +179,28 @@
         "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
         "tape": {
           "ready": true,
-          "side": null,
+          "side": "LONG",
           "age_seconds": 0,
-          "delta": 0.9049438738953905,
-          "late_delta": -0.9751937984496124,
-          "book": -0.9455813416428784,
+          "delta": 0.17918050941306754,
+          "late_delta": 0.8268348623853211,
+          "book": 0.274482588737878,
           "source": "ZEC_PERSISTENT_WS_12S",
-          "last_mid": 1033.5149999999999
+          "last_mid": 997.235
         },
         "selected_lane": null,
-        "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-        "range": null,
+        "reason": "WAIT_ST5_OPPOSITION_QUALITY",
+        "range": {
+          "qualified": true,
+          "reason": "BOUNDED_TWO_SIDED_15M_RANGE",
+          "rail_high": 1045.06,
+          "rail_low": 977,
+          "width_atr": 5.79513807761893,
+          "efficiency": 0.3652748236874516,
+          "slope": -0.21809110093262732,
+          "high_tests": 2,
+          "low_tests": 3,
+          "tolerance": 6.805999999999995
+        },
         "sweep": null,
         "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
         "native_preserved": false
@@ -269,31 +280,37 @@
     },
     "execution_history_last_10": [
       {
-        "evaluated_at": "2026-12-31T22:09:08.000Z",
+        "evaluated_at": "2027-01-01T02:44:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
+        "effective_candidate_decision": "LONG",
+        "setup_type": "FAST_TREND_CONTINUATION",
+        "setup_state": "WAIT_RETEST",
         "execution_ready": false,
         "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
+        "trigger": "LONG_FAST_TREND_CONTINUATION_CONFIRMED",
+        "confidence_score": 58,
+        "arming_status": "ARMED_WAIT_ENTRY",
+        "arming_count": 1,
+        "arming_required": 1,
+        "execution_hold_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
+        "entry_quality": "CHASE",
         "entry_execution_ready_now": false,
         "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
+          "status": "LATCHED_CANDIDATE_REUSED",
+          "used": true,
+          "side": "LONG",
+          "setup_type": "FAST_TREND_CONTINUATION",
+          "age_seconds": 120,
+          "expires_in_seconds": 180,
+          "invalidation_reason": null,
+          "persistence_mode": "ARMED_WAIT_ENTRY",
+          "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+          "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+          "fresh_raw_decision": "NO_TRADE",
+          "independent_lane_preserved_during_structure_liquidity_wait": false,
+          "superseded_structure_setup_type": null
         },
         "duplicate_suppressed": false,
         "telegram_signal_deferred_by_lock": false,
@@ -305,30 +322,30 @@
         },
         "execution_pipeline": {
           "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
+          "terminal_state": "ARMED_WAIT_ENTRY",
           "candidate": {
             "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
+            "effective_decision": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "effective_setup_type": "FAST_TREND_CONTINUATION",
             "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
+            "confidence": 58,
+            "confirmations": 4,
             "global_gate": {
               "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
+              "evaluated": true,
+              "phase": "LATCH_REUSE",
+              "passed": true,
+              "side": "LONG",
+              "confirmations": 4,
               "min_confirmations": 4,
-              "operational_confidence": 0,
+              "operational_confidence": 58,
               "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
+              "st1_aligned": true,
+              "st3_aligned": true,
               "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
+              "protected_stop_valid": true,
+              "best_rr": 1.6087824279397638,
               "required_rr": 1.5,
               "adverse_trap": false,
               "current_fake_break": false,
@@ -336,244 +353,36 @@
             }
           },
           "rr": {
-            "best_rr": 0,
+            "best_rr": 1.6088,
             "required_rr": 1.5,
-            "passed": null,
+            "passed": true,
             "epsilon": 1E-9
           },
           "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
-          },
-          "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
-          },
-          "entry": {
-            "quality": null,
-            "execution_ready_now": false,
-            "block_reason": null,
-            "execution_ready": false
-          },
-          "lifecycle_lock": {
-            "locked": false,
-            "status": "UNLOCKED",
-            "policy": "UNLOCK_ON_STOP_OR_TP1"
-          },
-          "telegram": {
-            "eligible": false,
-            "blocked_by_lock": false,
-            "duplicate_suppressed": false,
-            "recorded": false,
-            "attempted": false,
-            "result": null
-          }
-        },
-        "hybrid_arbitration": {
-          "version": "V1.51.0",
-          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
-          "tape": {
-            "ready": true,
+            "status": "LATCHED_CANDIDATE_REUSED",
+            "used": true,
             "side": "LONG",
-            "age_seconds": 0,
-            "delta": 0.4452219321148825,
-            "late_delta": 0.16531118911052137,
-            "book": -0.10640525665281561,
-            "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1032.275
-          },
-          "selected_lane": null,
-          "reason": "OPPOSING_15M_STRUCTURE",
-          "range": {
-            "qualified": false,
-            "reason": "RANGE_NOT_CONFIRMED",
-            "rail_high": 1063.89,
-            "rail_low": 1006.5,
-            "width_atr": 4.077996598214593,
-            "efficiency": 0.23140830800405263,
-            "slope": 0.09859007399900278,
-            "high_tests": 1,
-            "low_tests": 2,
-            "tolerance": 5.7390000000000105
-          },
-          "sweep": null,
-          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
-        },
-        "hybrid_liquidity": null,
-        "global_execution_gate": {
-          "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
-          "min_confirmations": 4,
-          "operational_confidence": 0,
-          "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
-          "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
-          "required_rr": 1.5,
-          "adverse_trap": false,
-          "current_fake_break": false,
-          "reasons": []
-        },
-        "liquidity_aware_entry_gate": {
-          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
-          "enabled": true,
-          "applicable": false,
-          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
-          "wait_is_hard_veto": false,
-          "no_extra_market_fetches": true,
-          "no_extra_websocket_sessions": true,
-          "protected_stop_exposed_before_liquidity": false,
-          "wait_required": false,
-          "released_after_sweep": false,
-          "state": "NOT_REQUIRED",
-          "selected_reference": null,
-          "reference_cluster": [],
-          "candidate_references": [],
-          "recent_sweep_bar_start_ms": null,
-          "sweep_touch_confirmed": false,
-          "reclaim_confirmed": false,
-          "reclaim_distance_atr": null
-        },
-        "microstructure_execution": null,
-        "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
-          "micro_score": 0,
-          "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
-          "regime": "HIGH_VOLATILITY",
-          "entry_quality": "N/A",
-          "reasons": [
-            "ANTI_TRAP_CLEAN"
-          ],
-          "penalties": [
-            "ENTRY_N/A"
-          ],
-          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
-          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
-          "blocking": false,
-          "micro_confirmation_count": 0,
-          "signed_total_delta": null,
-          "signed_late_delta": null,
-          "micro_bos_retest_confirmed": false
-        },
-        "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
-      },
-      {
-        "evaluated_at": "2026-12-31T22:10:08.000Z",
-        "symbol": "ZECUSDT",
-        "decision": "NO_TRADE",
-        "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
-        "execution_ready": false,
-        "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
-        "entry_execution_ready_now": false,
-        "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
-        },
-        "duplicate_suppressed": false,
-        "telegram_signal_deferred_by_lock": false,
-        "telegram_delivery": {
-          "attempted": false,
-          "result": null,
-          "recorded": false,
-          "early_watch_recorded": false
-        },
-        "execution_pipeline": {
-          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
-          "candidate": {
-            "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
-            "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
-            "global_gate": {
-              "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
-              "min_confirmations": 4,
-              "operational_confidence": 0,
-              "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
-              "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
-              "required_rr": 1.5,
-              "adverse_trap": false,
-              "current_fake_break": false,
-              "reasons": []
-            }
-          },
-          "rr": {
-            "best_rr": 0,
-            "required_rr": 1.5,
-            "passed": null,
-            "epsilon": 1E-9
-          },
-          "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "age_seconds": 120,
+            "expires_in_seconds": 180,
+            "invalidation_reason": null,
+            "persistence_mode": "ARMED_WAIT_ENTRY",
+            "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+            "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+            "fresh_raw_decision": "NO_TRADE",
+            "independent_lane_preserved_during_structure_liquidity_wait": false,
+            "superseded_structure_setup_type": null
           },
           "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
+            "status": "ARMED_WAIT_ENTRY",
+            "required": 1,
+            "count": 1,
+            "signature": "LONG|FAST_TREND_CONTINUATION|LONG_FAST_TREND_CONTINUATION_CONFIRMED|NO_TRAP|NA"
           },
           "entry": {
-            "quality": null,
+            "quality": "CHASE",
             "execution_ready_now": false,
-            "block_reason": null,
+            "block_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
             "execution_ready": false
           },
           "lifecycle_lock": {
@@ -597,35 +406,35 @@
             "ready": true,
             "side": null,
             "age_seconds": 0,
-            "delta": -0.6584528378105433,
-            "late_delta": -0.3578092085464941,
-            "book": 0.15143977501126607,
+            "delta": 0.4490041542105059,
+            "late_delta": -0.04596417997379022,
+            "book": 0.11659059825447375,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1030.1350000000002
+            "last_mid": 997.805
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
           "range": null,
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
+          "native_preserved": true
         },
         "hybrid_liquidity": null,
         "global_execution_gate": {
           "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
+          "evaluated": true,
+          "phase": "LATCH_REUSE",
+          "passed": true,
+          "side": "LONG",
+          "confirmations": 4,
           "min_confirmations": 4,
-          "operational_confidence": 0,
+          "operational_confidence": 58,
           "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
+          "st1_aligned": true,
+          "st3_aligned": true,
           "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
+          "protected_stop_valid": true,
+          "best_rr": 1.6087824279397638,
           "required_rr": 1.5,
           "adverse_trap": false,
           "current_fake_break": false,
@@ -636,7 +445,7 @@
           "enabled": true,
           "applicable": false,
           "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
+          "side": "LONG",
           "wait_is_hard_veto": false,
           "no_extra_market_fetches": true,
           "no_extra_websocket_sessions": true,
@@ -654,14 +463,14 @@
         },
         "microstructure_execution": null,
         "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
+          "score": 53,
+          "pre_score": 53,
           "micro_score": 0,
           "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
+          "side": "LONG",
+          "confirmations": 4,
+          "confidence": 58,
+          "rr": 1.6087824279397638,
           "regime": "HIGH_VOLATILITY",
           "entry_quality": "N/A",
           "reasons": [
@@ -679,36 +488,40 @@
           "micro_bos_retest_confirmed": false
         },
         "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
+        "missing_confirmations": []
       },
       {
-        "evaluated_at": "2026-12-31T22:11:08.000Z",
+        "evaluated_at": "2027-01-01T02:45:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
+        "effective_candidate_decision": "LONG",
+        "setup_type": "FAST_TREND_CONTINUATION",
+        "setup_state": "WAIT_RETEST",
         "execution_ready": false,
         "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
+        "trigger": "LONG_FAST_TREND_CONTINUATION_CONFIRMED",
+        "confidence_score": 58,
+        "arming_status": "ARMED_WAIT_ENTRY",
+        "arming_count": 1,
+        "arming_required": 1,
+        "execution_hold_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
+        "entry_quality": "CHASE",
         "entry_execution_ready_now": false,
         "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
+          "status": "LATCHED_CANDIDATE_REUSED",
+          "used": true,
+          "side": "LONG",
+          "setup_type": "FAST_TREND_CONTINUATION",
+          "age_seconds": 180,
+          "expires_in_seconds": 120,
+          "invalidation_reason": null,
+          "persistence_mode": "ARMED_WAIT_ENTRY",
+          "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+          "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+          "fresh_raw_decision": "NO_TRADE",
+          "independent_lane_preserved_during_structure_liquidity_wait": false,
+          "superseded_structure_setup_type": null
         },
         "duplicate_suppressed": false,
         "telegram_signal_deferred_by_lock": false,
@@ -720,30 +533,30 @@
         },
         "execution_pipeline": {
           "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
+          "terminal_state": "ARMED_WAIT_ENTRY",
           "candidate": {
             "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
+            "effective_decision": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "effective_setup_type": "FAST_TREND_CONTINUATION",
             "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
+            "confidence": 58,
+            "confirmations": 4,
             "global_gate": {
               "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
+              "evaluated": true,
+              "phase": "LATCH_REUSE",
+              "passed": true,
+              "side": "LONG",
+              "confirmations": 4,
               "min_confirmations": 4,
-              "operational_confidence": 0,
+              "operational_confidence": 58,
               "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
+              "st1_aligned": true,
+              "st3_aligned": true,
               "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
+              "protected_stop_valid": true,
+              "best_rr": 1.6087824279397638,
               "required_rr": 1.5,
               "adverse_trap": false,
               "current_fake_break": false,
@@ -751,446 +564,36 @@
             }
           },
           "rr": {
-            "best_rr": 0,
+            "best_rr": 1.6088,
             "required_rr": 1.5,
-            "passed": null,
+            "passed": true,
             "epsilon": 1E-9
           },
           "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
-          },
-          "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
-          },
-          "entry": {
-            "quality": null,
-            "execution_ready_now": false,
-            "block_reason": null,
-            "execution_ready": false
-          },
-          "lifecycle_lock": {
-            "locked": false,
-            "status": "UNLOCKED",
-            "policy": "UNLOCK_ON_STOP_OR_TP1"
-          },
-          "telegram": {
-            "eligible": false,
-            "blocked_by_lock": false,
-            "duplicate_suppressed": false,
-            "recorded": false,
-            "attempted": false,
-            "result": null
-          }
-        },
-        "hybrid_arbitration": {
-          "version": "V1.51.0",
-          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
-          "tape": {
-            "ready": true,
-            "side": null,
-            "age_seconds": 0,
-            "delta": 0.30903594222371517,
-            "late_delta": -0.030303030303030304,
-            "book": 0.10601131021162596,
-            "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1030.995
-          },
-          "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-          "range": null,
-          "sweep": null,
-          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
-        },
-        "hybrid_liquidity": null,
-        "global_execution_gate": {
-          "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
-          "min_confirmations": 4,
-          "operational_confidence": 0,
-          "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
-          "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
-          "required_rr": 1.5,
-          "adverse_trap": false,
-          "current_fake_break": false,
-          "reasons": []
-        },
-        "liquidity_aware_entry_gate": {
-          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
-          "enabled": true,
-          "applicable": false,
-          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
-          "wait_is_hard_veto": false,
-          "no_extra_market_fetches": true,
-          "no_extra_websocket_sessions": true,
-          "protected_stop_exposed_before_liquidity": false,
-          "wait_required": false,
-          "released_after_sweep": false,
-          "state": "NOT_REQUIRED",
-          "selected_reference": null,
-          "reference_cluster": [],
-          "candidate_references": [],
-          "recent_sweep_bar_start_ms": null,
-          "sweep_touch_confirmed": false,
-          "reclaim_confirmed": false,
-          "reclaim_distance_atr": null
-        },
-        "microstructure_execution": null,
-        "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
-          "micro_score": 0,
-          "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
-          "regime": "HIGH_VOLATILITY",
-          "entry_quality": "N/A",
-          "reasons": [
-            "ANTI_TRAP_CLEAN"
-          ],
-          "penalties": [
-            "ENTRY_N/A"
-          ],
-          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
-          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
-          "blocking": false,
-          "micro_confirmation_count": 0,
-          "signed_total_delta": null,
-          "signed_late_delta": null,
-          "micro_bos_retest_confirmed": false
-        },
-        "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
-      },
-      {
-        "evaluated_at": "2026-12-31T22:12:08.000Z",
-        "symbol": "ZECUSDT",
-        "decision": "NO_TRADE",
-        "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
-        "execution_ready": false,
-        "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
-        "entry_execution_ready_now": false,
-        "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
-        },
-        "duplicate_suppressed": false,
-        "telegram_signal_deferred_by_lock": false,
-        "telegram_delivery": {
-          "attempted": false,
-          "result": null,
-          "recorded": false,
-          "early_watch_recorded": false
-        },
-        "execution_pipeline": {
-          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
-          "candidate": {
-            "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
-            "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
-            "global_gate": {
-              "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
-              "min_confirmations": 4,
-              "operational_confidence": 0,
-              "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
-              "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
-              "required_rr": 1.5,
-              "adverse_trap": false,
-              "current_fake_break": false,
-              "reasons": []
-            }
-          },
-          "rr": {
-            "best_rr": 0,
-            "required_rr": 1.5,
-            "passed": null,
-            "epsilon": 1E-9
-          },
-          "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
-          },
-          "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
-          },
-          "entry": {
-            "quality": null,
-            "execution_ready_now": false,
-            "block_reason": null,
-            "execution_ready": false
-          },
-          "lifecycle_lock": {
-            "locked": false,
-            "status": "UNLOCKED",
-            "policy": "UNLOCK_ON_STOP_OR_TP1"
-          },
-          "telegram": {
-            "eligible": false,
-            "blocked_by_lock": false,
-            "duplicate_suppressed": false,
-            "recorded": false,
-            "attempted": false,
-            "result": null
-          }
-        },
-        "hybrid_arbitration": {
-          "version": "V1.51.0",
-          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
-          "tape": {
-            "ready": true,
+            "status": "LATCHED_CANDIDATE_REUSED",
+            "used": true,
             "side": "LONG",
-            "age_seconds": 0,
-            "delta": 0.40562859936977075,
-            "late_delta": 0.3250393464738065,
-            "book": 0.12278858035536253,
-            "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1032.585
-          },
-          "selected_lane": null,
-          "reason": "OPPOSING_15M_STRUCTURE",
-          "range": {
-            "qualified": false,
-            "reason": "RANGE_NOT_CONFIRMED",
-            "rail_high": 1063.89,
-            "rail_low": 1006.5,
-            "width_atr": 4.077996598214593,
-            "efficiency": 0.23140830800405263,
-            "slope": 0.09859007399900278,
-            "high_tests": 1,
-            "low_tests": 2,
-            "tolerance": 5.7390000000000105
-          },
-          "sweep": null,
-          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
-        },
-        "hybrid_liquidity": null,
-        "global_execution_gate": {
-          "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
-          "min_confirmations": 4,
-          "operational_confidence": 0,
-          "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
-          "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
-          "required_rr": 1.5,
-          "adverse_trap": false,
-          "current_fake_break": false,
-          "reasons": []
-        },
-        "liquidity_aware_entry_gate": {
-          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
-          "enabled": true,
-          "applicable": false,
-          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
-          "wait_is_hard_veto": false,
-          "no_extra_market_fetches": true,
-          "no_extra_websocket_sessions": true,
-          "protected_stop_exposed_before_liquidity": false,
-          "wait_required": false,
-          "released_after_sweep": false,
-          "state": "NOT_REQUIRED",
-          "selected_reference": null,
-          "reference_cluster": [],
-          "candidate_references": [],
-          "recent_sweep_bar_start_ms": null,
-          "sweep_touch_confirmed": false,
-          "reclaim_confirmed": false,
-          "reclaim_distance_atr": null
-        },
-        "microstructure_execution": null,
-        "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
-          "micro_score": 0,
-          "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
-          "regime": "HIGH_VOLATILITY",
-          "entry_quality": "N/A",
-          "reasons": [
-            "ANTI_TRAP_CLEAN"
-          ],
-          "penalties": [
-            "ENTRY_N/A"
-          ],
-          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
-          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
-          "blocking": false,
-          "micro_confirmation_count": 0,
-          "signed_total_delta": null,
-          "signed_late_delta": null,
-          "micro_bos_retest_confirmed": false
-        },
-        "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
-      },
-      {
-        "evaluated_at": "2026-12-31T22:13:08.000Z",
-        "symbol": "ZECUSDT",
-        "decision": "NO_TRADE",
-        "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
-        "execution_ready": false,
-        "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
-        "entry_execution_ready_now": false,
-        "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
-        },
-        "duplicate_suppressed": false,
-        "telegram_signal_deferred_by_lock": false,
-        "telegram_delivery": {
-          "attempted": false,
-          "result": null,
-          "recorded": false,
-          "early_watch_recorded": false
-        },
-        "execution_pipeline": {
-          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
-          "candidate": {
-            "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
-            "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
-            "global_gate": {
-              "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
-              "min_confirmations": 4,
-              "operational_confidence": 0,
-              "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
-              "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
-              "required_rr": 1.5,
-              "adverse_trap": false,
-              "current_fake_break": false,
-              "reasons": []
-            }
-          },
-          "rr": {
-            "best_rr": 0,
-            "required_rr": 1.5,
-            "passed": null,
-            "epsilon": 1E-9
-          },
-          "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "age_seconds": 180,
+            "expires_in_seconds": 120,
+            "invalidation_reason": null,
+            "persistence_mode": "ARMED_WAIT_ENTRY",
+            "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+            "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+            "fresh_raw_decision": "NO_TRADE",
+            "independent_lane_preserved_during_structure_liquidity_wait": false,
+            "superseded_structure_setup_type": null
           },
           "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
+            "status": "ARMED_WAIT_ENTRY",
+            "required": 1,
+            "count": 1,
+            "signature": "LONG|FAST_TREND_CONTINUATION|LONG_FAST_TREND_CONTINUATION_CONFIRMED|NO_TRAP|NA"
           },
           "entry": {
-            "quality": null,
+            "quality": "CHASE",
             "execution_ready_now": false,
-            "block_reason": null,
+            "block_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
             "execution_ready": false
           },
           "lifecycle_lock": {
@@ -1214,35 +617,35 @@
             "ready": true,
             "side": null,
             "age_seconds": 0,
-            "delta": 0.6038961038961039,
-            "late_delta": 0.8237225528421916,
-            "book": -0.3119329650574187,
+            "delta": 0.4490041542105059,
+            "late_delta": -0.04596417997379022,
+            "book": 0.11659059825447375,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1033.315
+            "last_mid": 997.805
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
           "range": null,
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
+          "native_preserved": true
         },
         "hybrid_liquidity": null,
         "global_execution_gate": {
           "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
+          "evaluated": true,
+          "phase": "LATCH_REUSE",
+          "passed": true,
+          "side": "LONG",
+          "confirmations": 4,
           "min_confirmations": 4,
-          "operational_confidence": 0,
+          "operational_confidence": 58,
           "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
+          "st1_aligned": true,
+          "st3_aligned": true,
           "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
+          "protected_stop_valid": true,
+          "best_rr": 1.6087824279397638,
           "required_rr": 1.5,
           "adverse_trap": false,
           "current_fake_break": false,
@@ -1253,7 +656,7 @@
           "enabled": true,
           "applicable": false,
           "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
+          "side": "LONG",
           "wait_is_hard_veto": false,
           "no_extra_market_fetches": true,
           "no_extra_websocket_sessions": true,
@@ -1271,14 +674,14 @@
         },
         "microstructure_execution": null,
         "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
+          "score": 53,
+          "pre_score": 53,
           "micro_score": 0,
           "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
+          "side": "LONG",
+          "confirmations": 4,
+          "confidence": 58,
+          "rr": 1.6087824279397638,
           "regime": "HIGH_VOLATILITY",
           "entry_quality": "N/A",
           "reasons": [
@@ -1296,36 +699,40 @@
           "micro_bos_retest_confirmed": false
         },
         "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
+        "missing_confirmations": []
       },
       {
-        "evaluated_at": "2026-12-31T22:14:08.000Z",
+        "evaluated_at": "2027-01-01T02:46:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
-        "effective_candidate_decision": "NO_TRADE",
-        "setup_type": "NONE",
-        "setup_state": "NO_ACTIVE_SETUP",
+        "effective_candidate_decision": "LONG",
+        "setup_type": "FAST_TREND_CONTINUATION",
+        "setup_state": "WAIT_RETEST",
         "execution_ready": false,
         "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
-        "entry_quality": null,
+        "trigger": "LONG_FAST_TREND_CONTINUATION_CONFIRMED",
+        "confidence_score": 58,
+        "arming_status": "ARMED_WAIT_ENTRY",
+        "arming_count": 1,
+        "arming_required": 1,
+        "execution_hold_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
+        "entry_quality": "CHASE",
         "entry_execution_ready_now": false,
         "candidate_latch": {
-          "status": "EMPTY",
-          "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
+          "status": "LATCHED_CANDIDATE_REUSED",
+          "used": true,
+          "side": "LONG",
+          "setup_type": "FAST_TREND_CONTINUATION",
+          "age_seconds": 240,
+          "expires_in_seconds": 60,
+          "invalidation_reason": null,
+          "persistence_mode": "ARMED_WAIT_ENTRY",
+          "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+          "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+          "fresh_raw_decision": "NO_TRADE",
+          "independent_lane_preserved_during_structure_liquidity_wait": false,
+          "superseded_structure_setup_type": null
         },
         "duplicate_suppressed": false,
         "telegram_signal_deferred_by_lock": false,
@@ -1337,30 +744,30 @@
         },
         "execution_pipeline": {
           "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
-          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
+          "terminal_state": "ARMED_WAIT_ENTRY",
           "candidate": {
             "raw_decision": "NO_TRADE",
-            "effective_decision": "NO_TRADE",
-            "setup_type": "NONE",
-            "effective_setup_type": "NONE",
+            "effective_decision": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "effective_setup_type": "FAST_TREND_CONTINUATION",
             "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 0,
+            "confidence": 58,
+            "confirmations": 4,
             "global_gate": {
               "enabled": true,
-              "evaluated": false,
-              "phase": "CANDIDATE_RELEASE",
-              "passed": null,
-              "side": null,
-              "confirmations": 0,
+              "evaluated": true,
+              "phase": "LATCH_REUSE",
+              "passed": true,
+              "side": "LONG",
+              "confirmations": 4,
               "min_confirmations": 4,
-              "operational_confidence": 0,
+              "operational_confidence": 58,
               "min_confidence": 45,
-              "st1_aligned": false,
-              "st3_aligned": false,
+              "st1_aligned": true,
+              "st3_aligned": true,
               "st3_transition_release": null,
-              "protected_stop_valid": false,
-              "best_rr": 0,
+              "protected_stop_valid": true,
+              "best_rr": 1.6087824279397638,
               "required_rr": 1.5,
               "adverse_trap": false,
               "current_fake_break": false,
@@ -1368,31 +775,36 @@
             }
           },
           "rr": {
-            "best_rr": 0,
+            "best_rr": 1.6088,
             "required_rr": 1.5,
-            "passed": null,
+            "passed": true,
             "epsilon": 1E-9
           },
           "latch": {
-            "status": "EMPTY",
-            "used": false,
-            "side": null,
-            "setup_type": null,
-            "age_seconds": null,
-            "expires_in_seconds": null,
-            "invalidation_reason": null
+            "status": "LATCHED_CANDIDATE_REUSED",
+            "used": true,
+            "side": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "age_seconds": 240,
+            "expires_in_seconds": 60,
+            "invalidation_reason": null,
+            "persistence_mode": "ARMED_WAIT_ENTRY",
+            "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+            "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+            "fresh_raw_decision": "NO_TRADE",
+            "independent_lane_preserved_during_structure_liquidity_wait": false,
+            "superseded_structure_setup_type": null
           },
           "arming": {
-            "status": "IDLE",
-            "required": null,
-            "count": 0,
-            "signature": null,
-            "expires_in_seconds": null
+            "status": "ARMED_WAIT_ENTRY",
+            "required": 1,
+            "count": 1,
+            "signature": "LONG|FAST_TREND_CONTINUATION|LONG_FAST_TREND_CONTINUATION_CONFIRMED|NO_TRAP|NA"
           },
           "entry": {
-            "quality": null,
+            "quality": "CHASE",
             "execution_ready_now": false,
-            "block_reason": null,
+            "block_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
             "execution_ready": false
           },
           "lifecycle_lock": {
@@ -1416,35 +828,35 @@
             "ready": true,
             "side": null,
             "age_seconds": 0,
-            "delta": 0.1706140350877193,
-            "late_delta": -0.20138588133391078,
-            "book": 0.27807724373000026,
+            "delta": 0.4490041542105059,
+            "late_delta": -0.04596417997379022,
+            "book": 0.11659059825447375,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1034.2849999999999
+            "last_mid": 997.805
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
           "range": null,
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
+          "native_preserved": true
         },
         "hybrid_liquidity": null,
         "global_execution_gate": {
           "enabled": true,
-          "evaluated": false,
-          "phase": "CANDIDATE_RELEASE",
-          "passed": null,
-          "side": null,
-          "confirmations": 0,
+          "evaluated": true,
+          "phase": "LATCH_REUSE",
+          "passed": true,
+          "side": "LONG",
+          "confirmations": 4,
           "min_confirmations": 4,
-          "operational_confidence": 0,
+          "operational_confidence": 58,
           "min_confidence": 45,
-          "st1_aligned": false,
-          "st3_aligned": false,
+          "st1_aligned": true,
+          "st3_aligned": true,
           "st3_transition_release": null,
-          "protected_stop_valid": false,
-          "best_rr": 0,
+          "protected_stop_valid": true,
+          "best_rr": 1.6087824279397638,
           "required_rr": 1.5,
           "adverse_trap": false,
           "current_fake_break": false,
@@ -1455,7 +867,7 @@
           "enabled": true,
           "applicable": false,
           "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
+          "side": "LONG",
           "wait_is_hard_veto": false,
           "no_extra_market_fetches": true,
           "no_extra_websocket_sessions": true,
@@ -1473,14 +885,14 @@
         },
         "microstructure_execution": null,
         "precision_selector": {
-          "score": 49,
-          "pre_score": 49,
+          "score": 53,
+          "pre_score": 53,
           "micro_score": 0,
           "grade": "B",
-          "side": "NONE",
-          "confirmations": 0,
-          "confidence": 0,
-          "rr": 0,
+          "side": "LONG",
+          "confirmations": 4,
+          "confidence": 58,
+          "rr": 1.6087824279397638,
           "regime": "HIGH_VOLATILITY",
           "entry_quality": "N/A",
           "reasons": [
@@ -1498,47 +910,254 @@
           "micro_bos_retest_confirmed": false
         },
         "veto_reasons": [],
-        "missing_confirmations": [
-          "directional LONG or SHORT candidate"
-        ]
+        "missing_confirmations": []
       },
       {
-        "evaluated_at": "2026-12-31T22:15:08.000Z",
+        "evaluated_at": "2027-01-01T02:47:08.000Z",
+        "symbol": "ZECUSDT",
+        "decision": "NO_TRADE",
+        "raw_candidate_decision": "NO_TRADE",
+        "effective_candidate_decision": "LONG",
+        "setup_type": "FAST_TREND_CONTINUATION",
+        "setup_state": "WAIT_RETEST",
+        "execution_ready": false,
+        "hard_veto": false,
+        "trigger": "LONG_FAST_TREND_CONTINUATION_CONFIRMED",
+        "confidence_score": 58,
+        "arming_status": "ARMED_WAIT_ENTRY",
+        "arming_count": 1,
+        "arming_required": 1,
+        "execution_hold_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
+        "entry_quality": "CHASE",
+        "entry_execution_ready_now": false,
+        "candidate_latch": {
+          "status": "LATCHED_CANDIDATE_REUSED",
+          "used": true,
+          "side": "LONG",
+          "setup_type": "FAST_TREND_CONTINUATION",
+          "age_seconds": 300,
+          "expires_in_seconds": 0,
+          "invalidation_reason": null,
+          "persistence_mode": "ARMED_WAIT_ENTRY",
+          "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+          "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+          "fresh_raw_decision": "NO_TRADE",
+          "independent_lane_preserved_during_structure_liquidity_wait": false,
+          "superseded_structure_setup_type": null
+        },
+        "duplicate_suppressed": false,
+        "telegram_signal_deferred_by_lock": false,
+        "telegram_delivery": {
+          "attempted": false,
+          "result": null,
+          "recorded": false,
+          "early_watch_recorded": false
+        },
+        "execution_pipeline": {
+          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
+          "terminal_state": "ARMED_WAIT_ENTRY",
+          "candidate": {
+            "raw_decision": "NO_TRADE",
+            "effective_decision": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "effective_setup_type": "FAST_TREND_CONTINUATION",
+            "hard_veto": false,
+            "confidence": 58,
+            "confirmations": 4,
+            "global_gate": {
+              "enabled": true,
+              "evaluated": true,
+              "phase": "LATCH_REUSE",
+              "passed": true,
+              "side": "LONG",
+              "confirmations": 4,
+              "min_confirmations": 4,
+              "operational_confidence": 58,
+              "min_confidence": 45,
+              "st1_aligned": true,
+              "st3_aligned": true,
+              "st3_transition_release": null,
+              "protected_stop_valid": true,
+              "best_rr": 1.6087824279397638,
+              "required_rr": 1.5,
+              "adverse_trap": false,
+              "current_fake_break": false,
+              "reasons": []
+            }
+          },
+          "rr": {
+            "best_rr": 1.6088,
+            "required_rr": 1.5,
+            "passed": true,
+            "epsilon": 1E-9
+          },
+          "latch": {
+            "status": "LATCHED_CANDIDATE_REUSED",
+            "used": true,
+            "side": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "age_seconds": 300,
+            "expires_in_seconds": 0,
+            "invalidation_reason": null,
+            "persistence_mode": "ARMED_WAIT_ENTRY",
+            "armed_wait_entry_started_at": "2027-01-01T02:42:08.000Z",
+            "armed_wait_entry_expires_at": "2027-01-01T02:47:08.000Z",
+            "fresh_raw_decision": "NO_TRADE",
+            "independent_lane_preserved_during_structure_liquidity_wait": false,
+            "superseded_structure_setup_type": null
+          },
+          "arming": {
+            "status": "ARMED_WAIT_ENTRY",
+            "required": 1,
+            "count": 1,
+            "signature": "LONG|FAST_TREND_CONTINUATION|LONG_FAST_TREND_CONTINUATION_CONFIRMED|NO_TRAP|NA"
+          },
+          "entry": {
+            "quality": "CHASE",
+            "execution_ready_now": false,
+            "block_reason": "PRICE_TOO_EXTENDED_WAIT_RETEST",
+            "execution_ready": false
+          },
+          "lifecycle_lock": {
+            "locked": false,
+            "status": "UNLOCKED",
+            "policy": "UNLOCK_ON_STOP_OR_TP1"
+          },
+          "telegram": {
+            "eligible": false,
+            "blocked_by_lock": false,
+            "duplicate_suppressed": false,
+            "recorded": false,
+            "attempted": false,
+            "result": null
+          }
+        },
+        "hybrid_arbitration": {
+          "version": "V1.51.0",
+          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
+          "tape": {
+            "ready": true,
+            "side": null,
+            "age_seconds": 0,
+            "delta": 0.4490041542105059,
+            "late_delta": -0.04596417997379022,
+            "book": 0.11659059825447375,
+            "source": "ZEC_PERSISTENT_WS_12S",
+            "last_mid": 997.805
+          },
+          "selected_lane": null,
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
+          "range": null,
+          "sweep": null,
+          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
+          "native_preserved": true
+        },
+        "hybrid_liquidity": null,
+        "global_execution_gate": {
+          "enabled": true,
+          "evaluated": true,
+          "phase": "LATCH_REUSE",
+          "passed": true,
+          "side": "LONG",
+          "confirmations": 4,
+          "min_confirmations": 4,
+          "operational_confidence": 58,
+          "min_confidence": 45,
+          "st1_aligned": true,
+          "st3_aligned": true,
+          "st3_transition_release": null,
+          "protected_stop_valid": true,
+          "best_rr": 1.6087824279397638,
+          "required_rr": 1.5,
+          "adverse_trap": false,
+          "current_fake_break": false,
+          "reasons": []
+        },
+        "liquidity_aware_entry_gate": {
+          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
+          "enabled": true,
+          "applicable": false,
+          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
+          "side": "LONG",
+          "wait_is_hard_veto": false,
+          "no_extra_market_fetches": true,
+          "no_extra_websocket_sessions": true,
+          "protected_stop_exposed_before_liquidity": false,
+          "wait_required": false,
+          "released_after_sweep": false,
+          "state": "NOT_REQUIRED",
+          "selected_reference": null,
+          "reference_cluster": [],
+          "candidate_references": [],
+          "recent_sweep_bar_start_ms": null,
+          "sweep_touch_confirmed": false,
+          "reclaim_confirmed": false,
+          "reclaim_distance_atr": null
+        },
+        "microstructure_execution": null,
+        "precision_selector": {
+          "score": 53,
+          "pre_score": 53,
+          "micro_score": 0,
+          "grade": "B",
+          "side": "LONG",
+          "confirmations": 4,
+          "confidence": 58,
+          "rr": 1.6087824279397638,
+          "regime": "HIGH_VOLATILITY",
+          "entry_quality": "N/A",
+          "reasons": [
+            "ANTI_TRAP_CLEAN"
+          ],
+          "penalties": [
+            "ENTRY_N/A"
+          ],
+          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
+          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
+          "blocking": false,
+          "micro_confirmation_count": 0,
+          "signed_total_delta": null,
+          "signed_late_delta": null,
+          "micro_bos_retest_confirmed": false
+        },
+        "veto_reasons": [],
+        "missing_confirmations": []
+      },
+      {
+        "evaluated_at": "2027-01-01T02:48:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
         "effective_candidate_decision": "NO_TRADE",
         "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
-        "setup_state": "EARLY_LONG_WATCH",
+        "setup_state": "NEW_SETUP",
         "execution_ready": false,
         "hard_veto": false,
-        "trigger": "NO_TRIGGER",
-        "confidence_score": 0,
-        "arming_status": "IDLE",
-        "arming_count": 0,
-        "arming_required": null,
-        "execution_hold_reason": null,
+        "trigger": "LONG_LEAN_CORE_TRIGGER_CONFIRMED",
+        "confidence_score": 69,
+        "arming_status": "ARMED_TRANSIENT_HOLD",
+        "arming_count": 1,
+        "arming_required": 1,
+        "execution_hold_reason": "TRANSIENT_NO_TRADE_ARMING_PRESERVED",
         "entry_quality": null,
         "entry_execution_ready_now": false,
         "candidate_latch": {
-          "status": "EMPTY",
+          "status": "EXPIRED",
           "used": false,
-          "side": null,
-          "setup_type": null,
-          "age_seconds": null,
-          "expires_in_seconds": null,
-          "invalidation_reason": null
+          "side": "LONG",
+          "setup_type": "FAST_TREND_CONTINUATION",
+          "age_seconds": 360,
+          "expires_in_seconds": 0,
+          "invalidation_reason": "ARMED_WAIT_ENTRY_TTL_EXPIRED",
+          "persistence_mode": "ARMED_WAIT_ENTRY"
         },
         "duplicate_suppressed": false,
         "telegram_signal_deferred_by_lock": false,
         "telegram_delivery": {
           "attempted": false,
-          "result": {
-            "ok": true,
-            "code": "early_watch_telegram_suppressed"
-          },
+          "result": null,
           "recorded": false,
-          "early_watch_recorded": true
+          "early_watch_recorded": false
         },
         "execution_pipeline": {
           "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
@@ -1549,23 +1168,23 @@
             "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
             "effective_setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
             "hard_veto": false,
-            "confidence": 0,
-            "confirmations": 10,
+            "confidence": 69,
+            "confirmations": 6,
             "global_gate": {
               "enabled": true,
               "evaluated": false,
               "phase": "CANDIDATE_RELEASE",
               "passed": null,
               "side": null,
-              "confirmations": 10,
+              "confirmations": 6,
               "min_confirmations": 4,
-              "operational_confidence": 0,
+              "operational_confidence": 69,
               "min_confidence": 45,
               "st1_aligned": false,
               "st3_aligned": false,
               "st3_transition_release": null,
               "protected_stop_valid": false,
-              "best_rr": 0,
+              "best_rr": 2.000000000000005,
               "required_rr": 1.5,
               "adverse_trap": false,
               "current_fake_break": false,
@@ -1573,19 +1192,303 @@
             }
           },
           "rr": {
-            "best_rr": 0,
+            "best_rr": 2,
             "required_rr": 1.5,
             "passed": null,
             "epsilon": 1E-9
           },
           "latch": {
-            "status": "EMPTY",
+            "status": "EXPIRED",
             "used": false,
+            "side": "LONG",
+            "setup_type": "FAST_TREND_CONTINUATION",
+            "age_seconds": 360,
+            "expires_in_seconds": 0,
+            "invalidation_reason": "ARMED_WAIT_ENTRY_TTL_EXPIRED",
+            "persistence_mode": "ARMED_WAIT_ENTRY"
+          },
+          "arming": {
+            "status": "ARMED_TRANSIENT_HOLD",
+            "required": 1,
+            "count": 1,
+            "signature": "LONG|FAST_TREND_CONTINUATION|LONG_FAST_TREND_CONTINUATION_CONFIRMED|NO_TRAP|NA",
+            "expires_in_seconds": 240
+          },
+          "entry": {
+            "quality": null,
+            "execution_ready_now": false,
+            "block_reason": "TRANSIENT_NO_TRADE_ARMING_PRESERVED",
+            "execution_ready": false
+          },
+          "lifecycle_lock": {
+            "locked": false,
+            "status": "UNLOCKED",
+            "policy": "UNLOCK_ON_STOP_OR_TP1"
+          },
+          "telegram": {
+            "eligible": false,
+            "blocked_by_lock": false,
+            "duplicate_suppressed": false,
+            "recorded": false,
+            "attempted": false,
+            "result": null
+          }
+        },
+        "hybrid_arbitration": {
+          "version": "V1.51.0",
+          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
+          "tape": {
+            "ready": true,
             "side": null,
-            "setup_type": null,
+            "age_seconds": 0,
+            "delta": 0.09934685458920592,
+            "late_delta": 0.18455407448124228,
+            "book": -0.17144389055074685,
+            "source": "ZEC_PERSISTENT_WS_12S",
+            "last_mid": 995.345
+          },
+          "selected_lane": null,
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
+          "range": null,
+          "sweep": null,
+          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
+          "native_preserved": true
+        },
+        "hybrid_liquidity": null,
+        "global_execution_gate": {
+          "enabled": true,
+          "evaluated": false,
+          "phase": "CANDIDATE_RELEASE",
+          "passed": null,
+          "side": null,
+          "confirmations": 6,
+          "min_confirmations": 4,
+          "operational_confidence": 69,
+          "min_confidence": 45,
+          "st1_aligned": false,
+          "st3_aligned": false,
+          "st3_transition_release": null,
+          "protected_stop_valid": false,
+          "best_rr": 2.000000000000005,
+          "required_rr": 1.5,
+          "adverse_trap": false,
+          "current_fake_break": false,
+          "reasons": []
+        },
+        "liquidity_aware_entry_gate": {
+          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
+          "enabled": true,
+          "applicable": true,
+          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
+          "side": "LONG",
+          "wait_is_hard_veto": false,
+          "no_extra_market_fetches": true,
+          "no_extra_websocket_sessions": true,
+          "protected_stop_exposed_before_liquidity": true,
+          "wait_required": true,
+          "released_after_sweep": false,
+          "state": "WAIT_LIQUIDITY_RETEST",
+          "selected_reference": {
+            "source": "STRUCTURE_REFERENCE_SWING",
+            "level": 984.32,
+            "strength": 2,
+            "distance_pct": 1.1072,
+            "distance_atr": 2.146,
+            "beyond_stop_r": 1.2589
+          },
+          "reference_cluster": [
+            {
+              "source": "STRUCTURE_REFERENCE_SWING",
+              "level": 984.32,
+              "strength": 2
+            }
+          ],
+          "candidate_references": [
+            {
+              "source": "MA200_1M",
+              "level": 1000.2166500000004,
+              "strength": 3,
+              "detail": {
+                "period": 200
+              },
+              "adverse_side": false,
+              "beyond_protected_stop": false,
+              "distance_pct": null,
+              "distance_atr": null,
+              "beyond_stop_r": null,
+              "exposed": false
+            },
+            {
+              "source": "DYNAMIC_SUPPORT_FAR_EDGE",
+              "level": 980.94,
+              "strength": 3,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.4467,
+              "distance_atr": 2.8042,
+              "beyond_stop_r": 1.9518,
+              "exposed": false
+            },
+            {
+              "source": "MA100_1M",
+              "level": 989.6211999999998,
+              "strength": 2,
+              "detail": {
+                "period": 100
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.574557,
+              "distance_atr": 1.1136,
+              "beyond_stop_r": 0.17226,
+              "exposed": false
+            },
+            {
+              "source": "STRUCTURE_REFERENCE_SWING",
+              "level": 984.32,
+              "strength": 2,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.1072,
+              "distance_atr": 2.146,
+              "beyond_stop_r": 1.2589,
+              "exposed": true
+            },
+            {
+              "source": "MA50_1M",
+              "level": 988.4244,
+              "strength": 1,
+              "detail": {
+                "period": 50
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.694798,
+              "distance_atr": 1.3467,
+              "beyond_stop_r": 0.417584,
+              "exposed": false
+            }
+          ],
+          "recent_sweep_bar_start_ms": null,
+          "sweep_touch_confirmed": false,
+          "reclaim_confirmed": true,
+          "reclaim_distance_atr": 2.1596,
+          "structural_invariants_still_valid": true
+        },
+        "microstructure_execution": null,
+        "precision_selector": {
+          "score": 68,
+          "pre_score": 68,
+          "micro_score": 0,
+          "grade": "B+",
+          "side": "LONG",
+          "confirmations": 6,
+          "confidence": 69,
+          "rr": 2.000000000000005,
+          "regime": "HIGH_VOLATILITY",
+          "entry_quality": "N/A",
+          "reasons": [
+            "CORE_6",
+            "RR_2R",
+            "ANTI_TRAP_CLEAN"
+          ],
+          "penalties": [
+            "ENTRY_N/A"
+          ],
+          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
+          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
+          "blocking": false,
+          "micro_confirmation_count": 0,
+          "signed_total_delta": null,
+          "signed_late_delta": null,
+          "micro_bos_retest_confirmed": false
+        },
+        "veto_reasons": [],
+        "missing_confirmations": []
+      },
+      {
+        "evaluated_at": "2027-01-01T02:49:08.000Z",
+        "symbol": "ZECUSDT",
+        "decision": "NO_TRADE",
+        "raw_candidate_decision": "NO_TRADE",
+        "effective_candidate_decision": "NO_TRADE",
+        "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+        "setup_state": "NEW_SETUP",
+        "execution_ready": false,
+        "hard_veto": false,
+        "trigger": "LONG_LEAN_CORE_TRIGGER_CONFIRMED",
+        "confidence_score": 76,
+        "arming_status": "IDLE",
+        "arming_count": 0,
+        "arming_required": null,
+        "execution_hold_reason": null,
+        "entry_quality": null,
+        "entry_execution_ready_now": false,
+        "candidate_latch": {
+          "status": "WAIT_LIQUIDITY_RETEST",
+          "used": false,
+          "side": "LONG",
+          "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+          "age_seconds": null,
+          "expires_in_seconds": null,
+          "invalidation_reason": "LIQUIDITY_AWARE_DELAYED_ENTRY"
+        },
+        "duplicate_suppressed": false,
+        "telegram_signal_deferred_by_lock": false,
+        "telegram_delivery": {
+          "attempted": false,
+          "result": null,
+          "recorded": false,
+          "early_watch_recorded": false
+        },
+        "execution_pipeline": {
+          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
+          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
+          "candidate": {
+            "raw_decision": "NO_TRADE",
+            "effective_decision": "NO_TRADE",
+            "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+            "effective_setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+            "hard_veto": false,
+            "confidence": 76,
+            "confirmations": 6,
+            "global_gate": {
+              "enabled": true,
+              "evaluated": false,
+              "phase": "CANDIDATE_RELEASE",
+              "passed": null,
+              "side": null,
+              "confirmations": 6,
+              "min_confirmations": 4,
+              "operational_confidence": 76,
+              "min_confidence": 45,
+              "st1_aligned": false,
+              "st3_aligned": false,
+              "st3_transition_release": null,
+              "protected_stop_valid": false,
+              "best_rr": 2.0000000000000053,
+              "required_rr": 1.5,
+              "adverse_trap": false,
+              "current_fake_break": false,
+              "reasons": []
+            }
+          },
+          "rr": {
+            "best_rr": 2,
+            "required_rr": 1.5,
+            "passed": null,
+            "epsilon": 1E-9
+          },
+          "latch": {
+            "status": "WAIT_LIQUIDITY_RETEST",
+            "used": false,
+            "side": "LONG",
+            "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
             "age_seconds": null,
             "expires_in_seconds": null,
-            "invalidation_reason": null
+            "invalidation_reason": "LIQUIDITY_AWARE_DELAYED_ENTRY"
           },
           "arming": {
             "status": "IDLE",
@@ -1611,10 +1514,296 @@
             "duplicate_suppressed": false,
             "recorded": false,
             "attempted": false,
-            "result": {
-              "ok": true,
-              "code": "early_watch_telegram_suppressed"
+            "result": null
+          }
+        },
+        "hybrid_arbitration": {
+          "version": "V1.51.0",
+          "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
+          "tape": {
+            "ready": true,
+            "side": "LONG",
+            "age_seconds": 0,
+            "delta": 0.6428301744317753,
+            "late_delta": 0.6128735632183908,
+            "book": -0.1078706809075582,
+            "source": "ZEC_PERSISTENT_WS_12S",
+            "last_mid": 996.925
+          },
+          "selected_lane": null,
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
+          "range": null,
+          "sweep": null,
+          "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
+          "native_preserved": true
+        },
+        "hybrid_liquidity": null,
+        "global_execution_gate": {
+          "enabled": true,
+          "evaluated": false,
+          "phase": "CANDIDATE_RELEASE",
+          "passed": null,
+          "side": null,
+          "confirmations": 6,
+          "min_confirmations": 4,
+          "operational_confidence": 76,
+          "min_confidence": 45,
+          "st1_aligned": false,
+          "st3_aligned": false,
+          "st3_transition_release": null,
+          "protected_stop_valid": false,
+          "best_rr": 2.0000000000000053,
+          "required_rr": 1.5,
+          "adverse_trap": false,
+          "current_fake_break": false,
+          "reasons": []
+        },
+        "liquidity_aware_entry_gate": {
+          "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
+          "enabled": true,
+          "applicable": true,
+          "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
+          "side": "LONG",
+          "wait_is_hard_veto": false,
+          "no_extra_market_fetches": true,
+          "no_extra_websocket_sessions": true,
+          "protected_stop_exposed_before_liquidity": true,
+          "wait_required": true,
+          "released_after_sweep": false,
+          "state": "WAIT_LIQUIDITY_RETEST",
+          "selected_reference": {
+            "source": "MA100_1M",
+            "level": 989.53,
+            "strength": 2,
+            "distance_pct": 0.742088,
+            "distance_atr": 1.4406,
+            "beyond_stop_r": 0.442944
+          },
+          "reference_cluster": [
+            {
+              "source": "MA100_1M",
+              "level": 989.53,
+              "strength": 2
+            },
+            {
+              "source": "MA50_1M",
+              "level": 988.62,
+              "strength": 1
             }
+          ],
+          "candidate_references": [
+            {
+              "source": "MA200_1M",
+              "level": 1000.1383000000006,
+              "strength": 3,
+              "detail": {
+                "period": 200
+              },
+              "adverse_side": false,
+              "beyond_protected_stop": false,
+              "distance_pct": null,
+              "distance_atr": null,
+              "beyond_stop_r": null,
+              "exposed": false
+            },
+            {
+              "source": "DYNAMIC_SUPPORT_FAR_EDGE",
+              "level": 980.94,
+              "strength": 3,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.6039,
+              "distance_atr": 3.1137,
+              "beyond_stop_r": 2.1187,
+              "exposed": false
+            },
+            {
+              "source": "MA100_1M",
+              "level": 989.5318999999998,
+              "strength": 2,
+              "detail": {
+                "period": 100
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.742088,
+              "distance_atr": 1.4406,
+              "beyond_stop_r": 0.442944,
+              "exposed": true
+            },
+            {
+              "source": "STRUCTURE_REFERENCE_SWING",
+              "level": 984.32,
+              "strength": 2,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.2649,
+              "distance_atr": 2.4555,
+              "beyond_stop_r": 1.4595,
+              "exposed": false
+            },
+            {
+              "source": "MA50_1M",
+              "level": 988.6208,
+              "strength": 1,
+              "detail": {
+                "period": 50
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.833479,
+              "distance_atr": 1.618,
+              "beyond_stop_r": 0.620647,
+              "exposed": false
+            }
+          ],
+          "recent_sweep_bar_start_ms": null,
+          "sweep_touch_confirmed": false,
+          "reclaim_confirmed": true,
+          "reclaim_distance_atr": 1.3413,
+          "structural_invariants_still_valid": true
+        },
+        "microstructure_execution": null,
+        "precision_selector": {
+          "score": 69,
+          "pre_score": 69,
+          "micro_score": 0,
+          "grade": "B+",
+          "side": "LONG",
+          "confirmations": 6,
+          "confidence": 76,
+          "rr": 2.0000000000000053,
+          "regime": "HIGH_VOLATILITY",
+          "entry_quality": "N/A",
+          "reasons": [
+            "CORE_6",
+            "CONF_76",
+            "RR_2R",
+            "ANTI_TRAP_CLEAN"
+          ],
+          "penalties": [
+            "ENTRY_N/A"
+          ],
+          "version": "PRECISION_A_PLUS_SELECTOR_V1_44_0_3_2026_10_05",
+          "mode": "ZEC_ONLY_BIDIRECTIONAL_QUALITY_ANNOTATION__NO_NEW_HARD_VETO",
+          "blocking": false,
+          "micro_confirmation_count": 0,
+          "signed_total_delta": null,
+          "signed_late_delta": null,
+          "micro_bos_retest_confirmed": false
+        },
+        "veto_reasons": [],
+        "missing_confirmations": []
+      },
+      {
+        "evaluated_at": "2027-01-01T02:50:08.000Z",
+        "symbol": "ZECUSDT",
+        "decision": "NO_TRADE",
+        "raw_candidate_decision": "NO_TRADE",
+        "effective_candidate_decision": "NO_TRADE",
+        "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+        "setup_state": "NEW_SETUP",
+        "execution_ready": false,
+        "hard_veto": false,
+        "trigger": "LONG_LEAN_CORE_TRIGGER_CONFIRMED",
+        "confidence_score": 55,
+        "arming_status": "IDLE",
+        "arming_count": 0,
+        "arming_required": null,
+        "execution_hold_reason": null,
+        "entry_quality": null,
+        "entry_execution_ready_now": false,
+        "candidate_latch": {
+          "status": "WAIT_LIQUIDITY_RETEST",
+          "used": false,
+          "side": "LONG",
+          "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+          "age_seconds": null,
+          "expires_in_seconds": null,
+          "invalidation_reason": "LIQUIDITY_AWARE_DELAYED_ENTRY"
+        },
+        "duplicate_suppressed": false,
+        "telegram_signal_deferred_by_lock": false,
+        "telegram_delivery": {
+          "attempted": false,
+          "result": null,
+          "recorded": false,
+          "early_watch_recorded": false
+        },
+        "execution_pipeline": {
+          "version": "V1_51_0_ZEC_RADAR_HYBRID_STREAM_FIRST_SWEEP_RANGE",
+          "terminal_state": "NO_DIRECTIONAL_CANDIDATE",
+          "candidate": {
+            "raw_decision": "NO_TRADE",
+            "effective_decision": "NO_TRADE",
+            "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+            "effective_setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+            "hard_veto": false,
+            "confidence": 55,
+            "confirmations": 5,
+            "global_gate": {
+              "enabled": true,
+              "evaluated": false,
+              "phase": "CANDIDATE_RELEASE",
+              "passed": null,
+              "side": null,
+              "confirmations": 5,
+              "min_confirmations": 4,
+              "operational_confidence": 55,
+              "min_confidence": 45,
+              "st1_aligned": false,
+              "st3_aligned": false,
+              "st3_transition_release": null,
+              "protected_stop_valid": false,
+              "best_rr": 2.0000000000000093,
+              "required_rr": 1.5,
+              "adverse_trap": false,
+              "current_fake_break": false,
+              "reasons": []
+            }
+          },
+          "rr": {
+            "best_rr": 2,
+            "required_rr": 1.5,
+            "passed": null,
+            "epsilon": 1E-9
+          },
+          "latch": {
+            "status": "WAIT_LIQUIDITY_RETEST",
+            "used": false,
+            "side": "LONG",
+            "setup_type": "STRUCTURE_PULLBACK_CONTINUATION",
+            "age_seconds": null,
+            "expires_in_seconds": null,
+            "invalidation_reason": "LIQUIDITY_AWARE_DELAYED_ENTRY"
+          },
+          "arming": {
+            "status": "IDLE",
+            "required": null,
+            "count": 0,
+            "signature": null,
+            "expires_in_seconds": null
+          },
+          "entry": {
+            "quality": null,
+            "execution_ready_now": false,
+            "block_reason": null,
+            "execution_ready": false
+          },
+          "lifecycle_lock": {
+            "locked": false,
+            "status": "UNLOCKED",
+            "policy": "UNLOCK_ON_STOP_OR_TP1"
+          },
+          "telegram": {
+            "eligible": false,
+            "blocked_by_lock": false,
+            "duplicate_suppressed": false,
+            "recorded": false,
+            "attempted": false,
+            "result": null
           }
         },
         "hybrid_arbitration": {
@@ -1624,18 +1813,18 @@
             "ready": true,
             "side": null,
             "age_seconds": 0,
-            "delta": 0.22018207066810677,
-            "late_delta": 0.3689703153988868,
-            "book": -0.4021110035108225,
+            "delta": 0.023066986528879868,
+            "late_delta": 0.10499719258843346,
+            "book": 0.08974520960557554,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1034.065
+            "last_mid": 996.995
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
+          "reason": "NATIVE_DIRECTIONAL_CANDIDATE_PRESERVED",
           "range": null,
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
-          "native_preserved": false
+          "native_preserved": true
         },
         "hybrid_liquidity": null,
         "global_execution_gate": {
@@ -1644,15 +1833,15 @@
           "phase": "CANDIDATE_RELEASE",
           "passed": null,
           "side": null,
-          "confirmations": 10,
+          "confirmations": 5,
           "min_confirmations": 4,
-          "operational_confidence": 0,
+          "operational_confidence": 55,
           "min_confidence": 45,
           "st1_aligned": false,
           "st3_aligned": false,
           "st3_transition_release": null,
           "protected_stop_valid": false,
-          "best_rr": 0,
+          "best_rr": 2.0000000000000093,
           "required_rr": 1.5,
           "adverse_trap": false,
           "current_fake_break": false,
@@ -1661,38 +1850,125 @@
         "liquidity_aware_entry_gate": {
           "version": "LIQUIDITY_AWARE_DELAYED_ENTRY_V1_44_0_4_ZEC_2026_10_07",
           "enabled": true,
-          "applicable": false,
+          "applicable": true,
           "policy": "WAIT_UNTIL_ADVERSE_LIQUIDITY_MAGNET_IS_SWEPT_AND_RECLAIMED",
-          "side": null,
+          "side": "LONG",
           "wait_is_hard_veto": false,
           "no_extra_market_fetches": true,
           "no_extra_websocket_sessions": true,
-          "protected_stop_exposed_before_liquidity": false,
-          "wait_required": false,
+          "protected_stop_exposed_before_liquidity": true,
+          "wait_required": true,
           "released_after_sweep": false,
-          "state": "NOT_REQUIRED",
-          "selected_reference": null,
-          "reference_cluster": [],
-          "candidate_references": [],
+          "state": "WAIT_LIQUIDITY_RETEST",
+          "selected_reference": {
+            "source": "MA100_1M",
+            "level": 989.44,
+            "strength": 2,
+            "distance_pct": 0.756808,
+            "distance_atr": 1.4885,
+            "beyond_stop_r": 0.461096
+          },
+          "reference_cluster": [
+            {
+              "source": "MA100_1M",
+              "level": 989.44,
+              "strength": 2
+            },
+            {
+              "source": "MA50_1M",
+              "level": 988.87,
+              "strength": 1
+            }
+          ],
+          "candidate_references": [
+            {
+              "source": "MA200_1M",
+              "level": 1000.0603500000004,
+              "strength": 3,
+              "detail": {
+                "period": 200
+              },
+              "adverse_side": false,
+              "beyond_protected_stop": false,
+              "distance_pct": null,
+              "distance_atr": null,
+              "beyond_stop_r": null,
+              "exposed": false
+            },
+            {
+              "source": "DYNAMIC_SUPPORT_FAR_EDGE",
+              "level": 980.94,
+              "strength": 3,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.6098,
+              "distance_atr": 3.1664,
+              "beyond_stop_r": 2.108,
+              "exposed": false
+            },
+            {
+              "source": "MA100_1M",
+              "level": 989.4446999999997,
+              "strength": 2,
+              "detail": {
+                "period": 100
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.756808,
+              "distance_atr": 1.4885,
+              "beyond_stop_r": 0.461096,
+              "exposed": true
+            },
+            {
+              "source": "STRUCTURE_REFERENCE_SWING",
+              "level": 984.32,
+              "strength": 2,
+              "detail": null,
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 1.2708,
+              "distance_atr": 2.4996,
+              "beyond_stop_r": 1.4535,
+              "exposed": false
+            },
+            {
+              "source": "MA50_1M",
+              "level": 988.8662,
+              "strength": 1,
+              "detail": {
+                "period": 50
+              },
+              "adverse_side": true,
+              "beyond_protected_stop": true,
+              "distance_pct": 0.814833,
+              "distance_atr": 1.6027,
+              "beyond_stop_r": 0.573119,
+              "exposed": false
+            }
+          ],
           "recent_sweep_bar_start_ms": null,
           "sweep_touch_confirmed": false,
-          "reclaim_confirmed": false,
-          "reclaim_distance_atr": null
+          "reclaim_confirmed": true,
+          "reclaim_distance_atr": 1.4274,
+          "structural_invariants_still_valid": true
         },
         "microstructure_execution": null,
         "precision_selector": {
-          "score": 55,
-          "pre_score": 55,
+          "score": 62,
+          "pre_score": 62,
           "micro_score": 0,
-          "grade": "B",
-          "side": "NONE",
-          "confirmations": 10,
-          "confidence": 0,
-          "rr": 0,
+          "grade": "B+",
+          "side": "LONG",
+          "confirmations": 5,
+          "confidence": 55,
+          "rr": 2.0000000000000093,
           "regime": "HIGH_VOLATILITY",
           "entry_quality": "N/A",
           "reasons": [
-            "CORE_10",
+            "CORE_5",
+            "RR_2R",
             "ANTI_TRAP_CLEAN"
           ],
           "penalties": [
@@ -1708,11 +1984,13 @@
         },
         "veto_reasons": [],
         "missing_confirmations": [
-          "WAIT_FINAL_EXECUTION_GATES"
+          "real directional trend gate failed (BLOCK_HIGH_VOLATILITY_RANGE_RANGE)",
+          "order flow: directional alignment OR qualified BALANCED release",
+          "SPC release: sweep/reclaim OR micro-BOS+retest OR strong resumption OR clean continuation structure+flow"
         ]
       },
       {
-        "evaluated_at": "2026-12-31T22:16:08.000Z",
+        "evaluated_at": "2027-01-01T02:51:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
@@ -1827,11 +2105,11 @@
             "ready": true,
             "side": null,
             "age_seconds": 0,
-            "delta": 0.610813085095193,
-            "late_delta": 0.5384615384615384,
-            "book": -0.6358393917335858,
+            "delta": 0.5688311688311688,
+            "late_delta": 0.5444748858447489,
+            "book": -0.22193908539634025,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1033.5549999999998
+            "last_mid": 996.325
           },
           "selected_lane": null,
           "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
@@ -1914,7 +2192,7 @@
         ]
       },
       {
-        "evaluated_at": "2026-12-31T22:17:08.000Z",
+        "evaluated_at": "2027-01-01T02:52:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
@@ -2027,17 +2305,28 @@
           "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
           "tape": {
             "ready": true,
-            "side": null,
+            "side": "SHORT",
             "age_seconds": 0,
-            "delta": 0.0026365348399246705,
-            "late_delta": -0.1902439024390244,
-            "book": -0.06606422918901285,
+            "delta": -0.31641086186540734,
+            "late_delta": -0.7114321383984306,
+            "book": -0.3304146335763426,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1034.4450000000002
+            "last_mid": 997.975
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-          "range": null,
+          "reason": "WAIT_ST1_ST3_ALIGNMENT",
+          "range": {
+            "qualified": true,
+            "reason": "BOUNDED_TWO_SIDED_15M_RANGE",
+            "rail_high": 1045.06,
+            "rail_low": 977,
+            "width_atr": 5.79513807761893,
+            "efficiency": 0.3652748236874516,
+            "slope": -0.21809110093262732,
+            "high_tests": 2,
+            "low_tests": 3,
+            "tolerance": 6.805999999999995
+          },
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
           "native_preserved": false
@@ -2116,7 +2405,7 @@
         ]
       },
       {
-        "evaluated_at": "2026-12-31T22:18:08.000Z",
+        "evaluated_at": "2027-01-01T02:53:08.000Z",
         "symbol": "ZECUSDT",
         "decision": "NO_TRADE",
         "raw_candidate_decision": "NO_TRADE",
@@ -2229,17 +2518,28 @@
           "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
           "tape": {
             "ready": true,
-            "side": null,
+            "side": "LONG",
             "age_seconds": 0,
-            "delta": 0.9049438738953905,
-            "late_delta": -0.9751937984496124,
-            "book": -0.9455813416428784,
+            "delta": 0.17918050941306754,
+            "late_delta": 0.8268348623853211,
+            "book": 0.274482588737878,
             "source": "ZEC_PERSISTENT_WS_12S",
-            "last_mid": 1033.5149999999999
+            "last_mid": 997.235
           },
           "selected_lane": null,
-          "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-          "range": null,
+          "reason": "WAIT_ST5_OPPOSITION_QUALITY",
+          "range": {
+            "qualified": true,
+            "reason": "BOUNDED_TWO_SIDED_15M_RANGE",
+            "rail_high": 1045.06,
+            "rail_low": 977,
+            "width_atr": 5.79513807761893,
+            "efficiency": 0.3652748236874516,
+            "slope": -0.21809110093262732,
+            "high_tests": 2,
+            "low_tests": 3,
+            "tolerance": 6.805999999999995
+          },
           "sweep": null,
           "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
           "native_preserved": false
@@ -2619,8 +2919,8 @@
         "*/5 * * * *",
         "*/2 * * * *"
       ],
-      "last_collect_at": "2026-12-31T22:18:08.000Z",
-      "last_collect_age_seconds": 19.951,
+      "last_collect_at": "2027-01-01T02:54:08.000Z",
+      "last_collect_age_seconds": 6.311,
       "last_collect_status": "ok",
       "core_watchdog_v14310": {
         "enabled": true,
@@ -2628,9 +2928,9 @@
         "watchdog_threshold_seconds": 150,
         "emergency_rest_fallback": true,
         "market_data_stale_guard_preserved": true,
-        "last_attempt_at": "2026-12-31T22:18:08.000Z",
+        "last_attempt_at": "2027-01-01T02:54:08.000Z",
         "last_attempt_source": "cron_1m",
-        "last_success_at": "2026-12-31T22:18:08.000Z",
+        "last_success_at": "2027-01-01T02:53:08.000Z",
         "last_success_source": "cron_1m",
         "last_success_mode": "PRIMARY_WEBSOCKET_FIRST",
         "last_error_at": "2026-12-17T07:15:08.000Z",
@@ -2640,27 +2940,27 @@
     },
     "database": {
       "status": "ok",
-      "decision_rows": 1369,
-      "market_minute_rows": 192373
+      "decision_rows": 1370,
+      "market_minute_rows": 192649
     }
   },
   "latest": {
     "symbol": "ZECUSDT",
     "category": "SWAP",
-    "timestamp_utc": "2026-12-31T22:18:28.596Z",
+    "timestamp_utc": "2027-01-01T02:54:14.672Z",
     "market": {
-      "last_price": 1033.52,
-      "bid": 1033.51,
-      "ask": 1033.52,
-      "mark_price": 1033.77,
+      "last_price": 997.1,
+      "bid": 997.1,
+      "ask": 997.11,
+      "mark_price": 997.24,
       "index_price": 0,
       "funding_rate": 0.0001,
-      "open_interest": 195194.59,
-      "open_interest_value": 201854629.4108,
-      "volume_24h": 2636183.27,
-      "turnover_24h": 2724548133.2104,
+      "open_interest": 200324.45,
+      "open_interest_value": 199727483.139,
+      "volume_24h": 2493342.47,
+      "turnover_24h": 2486111776.8370004,
       "status": "ok",
-      "updated_at_utc": "2026-12-31T22:18:08.000Z"
+      "updated_at_utc": "2027-01-01T02:54:08.000Z"
     },
     "vwap": {
       "session": {
@@ -2668,10 +2968,10 @@
         "status": "warming_up",
         "bars_used": 0,
         "backfill_complete": false,
-        "anchor_utc": "2026-12-31T00:00:00.000Z",
+        "anchor_utc": "2027-01-01T00:00:00.000Z",
         "last_candle_utc": null,
-        "updated_at_utc": "2026-12-31T00:00:08.000Z",
-        "cursor_utc": "2026-12-31T00:00:00.000Z"
+        "updated_at_utc": "2027-01-01T00:00:08.000Z",
+        "cursor_utc": "2027-01-01T00:00:00.000Z"
       },
       "weekly": {
         "value": null,
@@ -2691,7 +2991,7 @@
       "weekly_bars_used": 0,
       "session_backfill_complete": false,
       "weekly_backfill_complete": false,
-      "session_anchor_utc": "2026-12-31T00:00:00.000Z",
+      "session_anchor_utc": "2027-01-01T00:00:00.000Z",
       "weekly_anchor_utc": "2026-12-28T00:00:00.000Z"
     },
     "bars_used": {
@@ -2701,60 +3001,60 @@
     },
     "microstructure": {
       "taker_buy_volume": {
-        "value": 30841,
+        "value": 14301,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:00.000Z",
-        "age_seconds": 28.596
+        "updated_at": "2027-01-01T02:54:00.000Z",
+        "age_seconds": 14.672
       },
       "taker_sell_volume": {
-        "value": 16906,
+        "value": 20666,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:00.000Z",
-        "age_seconds": 28.596
+        "updated_at": "2027-01-01T02:54:00.000Z",
+        "age_seconds": 14.672
       },
       "taker_volume_delta": {
-        "value": 13935,
+        "value": -6365,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:00.000Z",
-        "age_seconds": 28.596
+        "updated_at": "2027-01-01T02:54:00.000Z",
+        "age_seconds": 14.672
       },
       "taker_delta_ratio": {
-        "value": 0.2918507969087063,
+        "value": -0.18202876998312695,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:00.000Z",
-        "age_seconds": 28.596
+        "updated_at": "2027-01-01T02:54:00.000Z",
+        "age_seconds": 14.672
       },
-      "trade_count": 533,
+      "trade_count": 468,
       "trade_collection_status": "websocket_live",
-      "trade_collection_updated_at_utc": "2026-12-31T22:18:08.000Z",
+      "trade_collection_updated_at_utc": "2027-01-01T02:54:08.000Z",
       "windows": {
         "1m": {
-          "taker_buy_volume": 30841,
-          "taker_sell_volume": 16906,
-          "taker_volume_delta": 13935,
-          "taker_delta_ratio": 0.2918507969087063,
-          "trade_count": 533,
+          "taker_buy_volume": 14301,
+          "taker_sell_volume": 20666,
+          "taker_volume_delta": -6365,
+          "taker_delta_ratio": -0.18202876998312695,
+          "trade_count": 468,
           "status": "ok",
           "source": "LATEST_CLOSED_1M_BUCKET",
-          "source_start_ms": 1798755420000,
-          "source_completed_at_ms": 1798755480000,
-          "source_age_seconds": 28.596,
+          "source_start_ms": 1798771980000,
+          "source_completed_at_ms": 1798772040000,
+          "source_age_seconds": 14.672,
           "max_closed_lag_seconds": 90
         },
         "3m": {
-          "taker_buy_volume": 48834,
-          "taker_sell_volume": 32695,
-          "taker_volume_delta": 16139,
-          "taker_delta_ratio": 0.1979541022212955,
-          "trade_count": 1041,
+          "taker_buy_volume": 36342,
+          "taker_sell_volume": 50889,
+          "taker_volume_delta": -14547,
+          "taker_delta_ratio": -0.1667641090896585,
+          "trade_count": 1026,
           "status": "ok"
         },
         "5m": {
-          "taker_buy_volume": 92619,
-          "taker_sell_volume": 69506,
-          "taker_volume_delta": 23113,
-          "taker_delta_ratio": 0.14256283731688513,
-          "trade_count": 2029,
+          "taker_buy_volume": 88207,
+          "taker_sell_volume": 139243,
+          "taker_volume_delta": -51036,
+          "taker_delta_ratio": -0.224383380962849,
+          "trade_count": 2111,
           "status": "ok"
         }
       },
@@ -2762,330 +3062,330 @@
         "status": "SAMPLED_FAST_READY",
         "mode": "SAMPLED_FAST",
         "quality": "HIGH",
-        "state": "BUY_PRESSURE",
-        "taker_buy_volume": 32686,
-        "taker_sell_volume": 16981,
-        "taker_delta_ratio": 0.31620593150381543,
+        "state": "BALANCED",
+        "taker_buy_volume": 15636,
+        "taker_sell_volume": 22156,
+        "taker_delta_ratio": -0.17252328535139713,
         "trade_count": 500,
-        "sample_span_seconds": 38.5,
-        "newest_age_seconds": 1.567,
-        "aligned_chunks": 2,
+        "sample_span_seconds": 64.719,
+        "newest_age_seconds": 0,
+        "aligned_chunks": 0,
         "chunk_directions": [
-          "SELL",
-          "BUY",
-          "BUY"
+          "BALANCED",
+          "BALANCED",
+          "SELL"
         ],
-        "has_opposite_chunk": true,
+        "has_opposite_chunk": false,
         "sample_truncated": true,
-        "updated_at_ms": 1798755488000,
-        "age_seconds": 20.596
+        "updated_at_ms": 1798772048000,
+        "age_seconds": 6.672
       },
       "realized_volatility_bps": {
-        "value": 221.5315896109272,
+        "value": 92.72529300212105,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:00.000Z",
-        "age_seconds": 28.596
+        "updated_at": "2027-01-01T02:54:00.000Z",
+        "age_seconds": 14.672
       }
     },
     "orderbook": {
       "status": "ok",
-      "updated_at": "2026-12-31T22:18:08.809Z",
-      "age_seconds": 19.787,
+      "updated_at": "2027-01-01T02:54:08.703Z",
+      "age_seconds": 5.969,
       "best_bid": {
-        "value": 1033.51,
+        "value": 997.1,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "best_ask": {
-        "value": 1033.52,
+        "value": 997.11,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "mid_price": {
-        "value": 1033.5149999999999,
+        "value": 997.105,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "spread_bps": {
-        "value": 0.09675718301128582,
+        "value": 0.10029034053576008,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "largest_bid_wall": {
         "side": "bid",
         "price": {
-          "value": 1033,
+          "value": 997,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "size": {
-          "value": 1043,
+          "value": 3066,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "distance_pct": {
-          "value": -0.04982994925084583,
+          "value": -0.010530485756266028,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       },
       "largest_ask_wall": {
         "side": "ask",
         "price": {
-          "value": 1033.52,
+          "value": 997.66,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "size": {
-          "value": 1959,
+          "value": 1836,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "distance_pct": {
-          "value": 0.00048378591506192947,
+          "value": 0.05566113899739822,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       },
       "imbalance_5": {
-        "value": -0.8960560265388868,
+        "value": -0.46882494004796166,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "depth_5": {
         "bid_volume": {
-          "value": 141,
+          "value": 886,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "ask_volume": {
-          "value": 2572,
+          "value": 2450,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       },
       "imbalance_10": {
-        "value": -0.44611528822055135,
+        "value": -0.1308073115003808,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "depth_10": {
         "bid_volume": {
-          "value": 1326,
+          "value": 4565,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "ask_volume": {
-          "value": 3462,
+          "value": 5939,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       },
       "imbalance_25": {
-        "value": -0.5193587827740797,
+        "value": 0.029264214046822744,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "depth_25": {
         "bid_volume": {
-          "value": 1769,
+          "value": 7386,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "ask_volume": {
-          "value": 5592,
+          "value": 6966,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       },
       "imbalance_50": {
-        "value": -0.3376802144461349,
+        "value": 0.025347145690985232,
         "status": "ok",
-        "updated_at": "2026-12-31T22:18:08.809Z",
-        "age_seconds": 19.787
+        "updated_at": "2027-01-01T02:54:08.703Z",
+        "age_seconds": 5.969
       },
       "depth_50": {
         "bid_volume": {
-          "value": 4571,
+          "value": 11630,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         },
         "ask_volume": {
-          "value": 9232,
+          "value": 11055,
           "status": "ok",
-          "updated_at": "2026-12-31T22:18:08.809Z",
-          "age_seconds": 19.787
+          "updated_at": "2027-01-01T02:54:08.703Z",
+          "age_seconds": 5.969
         }
       }
     },
     "derivatives": {
       "open_interest": {
         "current": {
-          "value": 194990.74,
+          "value": 199999.56,
           "status": "ok",
-          "updated_at": "2026-12-31T22:15:33.478Z",
-          "age_seconds": 175.118
+          "updated_at": "2027-01-01T02:50:33.465Z",
+          "age_seconds": 221.207
         },
         "current_usd_estimated": {
-          "value": 201575577.2898,
+          "value": 199447561.2144,
           "status": "ok",
-          "updated_at": "2026-12-31T22:15:33.478Z",
-          "age_seconds": 175.118
+          "updated_at": "2027-01-01T02:50:33.465Z",
+          "age_seconds": 221.207
         },
         "5m_ago": {
-          "value": 193649.54,
+          "value": 199577.26,
           "status": "ok",
-          "updated_at": "2026-12-31T22:10:45.224Z",
-          "age_seconds": 463.372
+          "updated_at": "2027-01-01T02:45:45.125Z",
+          "age_seconds": 509.547
         },
         "change_5m_pct": {
-          "value": 0.6925913689234564,
+          "value": 0.21159725311390432,
           "status": "ok",
-          "updated_at": "2026-12-31T22:15:33.478Z",
-          "age_seconds": 175.118
+          "updated_at": "2027-01-01T02:50:33.465Z",
+          "age_seconds": 221.207
         },
         "15m_ago": {
-          "value": 193775.76,
+          "value": 200239.82,
           "status": "stale",
-          "updated_at": "2026-12-31T22:00:41.235Z",
-          "age_seconds": 1067.361
+          "updated_at": "2027-01-01T02:35:41.268Z",
+          "age_seconds": 1113.404
         },
         "change_15m_pct": {
-          "value": 0.6270030885183964,
+          "value": -0.11998612463794966,
           "status": "ok",
-          "updated_at": "2026-12-31T22:15:33.478Z",
-          "age_seconds": 175.118
+          "updated_at": "2027-01-01T02:50:33.465Z",
+          "age_seconds": 221.207
         },
         "1h_ago": {
-          "value": 200088.97,
+          "value": 198605.43,
           "status": "stale",
-          "updated_at": "2026-12-31T21:15:33.572Z",
-          "age_seconds": 3775.024
+          "updated_at": "2027-01-01T01:50:43.734Z",
+          "age_seconds": 3810.938
         },
         "change_1h_pct": {
-          "value": -2.547981530416199,
+          "value": 0.7019596594111333,
           "status": "ok",
-          "updated_at": "2026-12-31T22:15:33.478Z",
-          "age_seconds": 175.118
+          "updated_at": "2027-01-01T02:50:33.465Z",
+          "age_seconds": 221.207
         }
       },
       "price_open_interest": {
         "5m": {
           "classification": "NEUTRAL",
-          "price_change_pct": -0.030952565193831383,
-          "oi_change_pct": 0.6925913689234564
+          "price_change_pct": 0.042139904482896284,
+          "oi_change_pct": 0.21159725311390432
         },
         "15m": {
-          "classification": "PRICE_UP_OI_UP",
-          "price_change_pct": 0.40608545281444197,
-          "oi_change_pct": 0.6270030885183964
+          "classification": "NEUTRAL",
+          "price_change_pct": 0.4169352239767887,
+          "oi_change_pct": -0.11998612463794966
         },
         "1h": {
-          "classification": "PRICE_DOWN_OI_DOWN",
-          "price_change_pct": -0.70995571182908,
-          "oi_change_pct": -2.547981530416199
+          "classification": "PRICE_UP_OI_UP",
+          "price_change_pct": 0.7792680338390312,
+          "oi_change_pct": 0.7019596594111333
         }
       },
       "long_short_ratio": {
         "5m": {
           "indicator": "ACCOUNT_POSITION_RATIO",
           "long_ratio": {
-            "value": 0.37888198757763975,
+            "value": 0.358974358974359,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "short_ratio": {
-            "value": 0.6211180124223603,
+            "value": 0.641025641025641,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "long_short_ratio": {
-            "value": 0.6099999999999999,
+            "value": 0.56,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "long_short_ratio_change": {
-            "value": 0.010000000000000009,
+            "value": 0,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           }
         },
         "15m": {
           "indicator": "ACCOUNT_POSITION_RATIO",
           "long_ratio": {
-            "value": 0.37888198757763975,
+            "value": 0.358974358974359,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "short_ratio": {
-            "value": 0.6211180124223603,
+            "value": 0.641025641025641,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "long_short_ratio": {
-            "value": 0.6099999999999999,
+            "value": 0.56,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           },
           "long_short_ratio_change": {
-            "value": 0.010000000000000009,
+            "value": 0,
             "status": "ok",
-            "updated_at": "2026-12-31T22:10:00.000Z",
-            "age_seconds": 508.596
+            "updated_at": "2027-01-01T02:45:00.000Z",
+            "age_seconds": 554.672
           }
         },
         "1h": {
           "indicator": "ACCOUNT_POSITION_RATIO",
           "long_ratio": {
-            "value": 0.37106918238993714,
+            "value": 0.35064935064935066,
             "status": "stale",
-            "updated_at": "2026-12-31T22:00:00.000Z",
-            "age_seconds": 1108.596
+            "updated_at": "2027-01-01T02:00:00.000Z",
+            "age_seconds": 3254.672
           },
           "short_ratio": {
-            "value": 0.628930817610063,
+            "value": 0.6493506493506493,
             "status": "stale",
-            "updated_at": "2026-12-31T22:00:00.000Z",
-            "age_seconds": 1108.596
+            "updated_at": "2027-01-01T02:00:00.000Z",
+            "age_seconds": 3254.672
           },
           "long_short_ratio": {
-            "value": 0.59,
+            "value": 0.54,
             "status": "stale",
-            "updated_at": "2026-12-31T22:00:00.000Z",
-            "age_seconds": 1108.596
+            "updated_at": "2027-01-01T02:00:00.000Z",
+            "age_seconds": 3254.672
           },
           "long_short_ratio_change": {
-            "value": 0,
+            "value": 0.010000000000000009,
             "status": "stale",
-            "updated_at": "2026-12-31T22:00:00.000Z",
-            "age_seconds": 1108.596
+            "updated_at": "2027-01-01T02:00:00.000Z",
+            "age_seconds": 3254.672
           }
         }
       }
@@ -3183,17 +3483,17 @@
         "actual_http_fetches_used": 0,
         "fetches_used": 0,
         "actual_fetches_used": 0,
-        "new_trades": 500,
+        "new_trades": 465,
         "minute_buckets": 2,
         "sampled_fast_status": "SAMPLED_FAST_READY",
         "sampled_fast_quality": "HIGH",
         "sampled_fast_count": 500,
-        "sampled_fast_span_seconds": 38.5,
-        "sampled_fast_aligned_chunks": 2,
+        "sampled_fast_span_seconds": 64.719,
+        "sampled_fast_aligned_chunks": 0,
         "sampled_fast_chunk_directions": [
-          "SELL",
-          "BUY",
-          "BUY"
+          "BALANCED",
+          "BALANCED",
+          "SELL"
         ]
       },
       {
@@ -3217,7 +3517,7 @@
       "connection_status": "connected",
       "public_connection_status": "connected",
       "business_connection_status": "connected",
-      "last_message_utc": "2026-12-31T22:18:08.880Z",
+      "last_message_utc": "2027-01-01T02:54:08.775Z",
       "last_message_age_seconds": 0,
       "reconnect_count": 2,
       "reconnect_reason": null,
@@ -3311,7 +3611,7 @@
       "raw_trap": "NO_TRAP",
       "sweep": "NO_SWEEP",
       "trigger": "NO_TRIGGER",
-      "rsi_5m": 50.4788,
+      "rsi_5m": 52.202,
       "rsi_filter": {
         "period": 14,
         "overbought": 70,
@@ -3327,59 +3627,59 @@
         "multiplier": 3,
         "execution_policy": "LEAN_CORE__STRUCTURE_ST1_ST3_HARD__FAST_IMPULSE_PROTECTED_ST3_TRANSITION__4CONF__CONF40_45HV__RR150",
         "1m": {
-          "direction": "BEARISH",
-          "value": 1037.11,
-          "atr": 2.5639
+          "direction": "BULLISH",
+          "value": 991.94,
+          "atr": 1.842
         },
         "3m": {
-          "direction": "BEARISH",
-          "value": 1045,
-          "atr": 5.6866
+          "direction": "BULLISH",
+          "value": 986.9,
+          "atr": 3.4844
         },
         "5m": {
           "direction": "BEARISH",
-          "value": 1052.02,
-          "atr": 8.0037
+          "value": 1000.83,
+          "atr": 5.0689
         },
         "15m": {
           "direction": "BEARISH",
-          "value": 1058.07,
-          "atr": 13.5998,
+          "value": 1020.73,
+          "atr": 11.4934,
           "context_only": true
         }
       },
       "support_resistance": {
         "nearest_support": {
-          "center": 1027.44,
-          "low": 1027.03,
-          "high": 1027.85,
-          "score": 4.5426,
-          "touches": 1,
-          "has_15m": false
+          "center": 981.33,
+          "low": 980.94,
+          "high": 981.72,
+          "score": 10.0233,
+          "touches": 2,
+          "has_15m": true
         },
         "nearest_resistance": {
-          "center": 1033.71,
-          "low": 1033.09,
-          "high": 1034.33,
-          "score": 8.4735,
-          "touches": 2,
+          "center": 1010.45,
+          "low": 1010.05,
+          "high": 1010.85,
+          "score": 4.8028,
+          "touches": 1,
           "has_15m": false
         },
         "broken_level": null,
         "next_resistance_after_break": {
-          "center": 1033.71,
-          "low": 1033.09,
-          "high": 1034.33,
-          "score": 8.4735
+          "center": 1010.45,
+          "low": 1010.05,
+          "high": 1010.85,
+          "score": 4.8028
         },
         "next_support_after_break": {
-          "center": 1027.44,
-          "low": 1027.03,
-          "high": 1027.85,
-          "score": 4.5426
+          "center": 981.33,
+          "low": 980.94,
+          "high": 981.72,
+          "score": 10.0233
         },
-        "support_zones_count": 4,
-        "resistance_zones_count": 3
+        "support_zones_count": 2,
+        "resistance_zones_count": 4
       },
       "breakout_role": "CONTEXT",
       "fast_trend": {
@@ -3387,25 +3687,25 @@
         "confidence": "STRONG",
         "3m": {
           "direction": "UP",
-          "move_pct": 0.397985,
-          "slope_pct_per_bar": 0.079597,
+          "move_pct": 0.442259,
+          "slope_pct_per_bar": 0.088452,
           "up_bars": 5,
           "down_bars": 1,
           "lower_highs": 2,
-          "lower_lows": 0,
+          "lower_lows": 1,
           "higher_highs": 3,
-          "higher_lows": 5
+          "higher_lows": 4
         },
         "5m": {
           "direction": "UP",
-          "move_pct": 0.548457,
-          "slope_pct_per_bar": 0.137114,
+          "move_pct": 1.0698,
+          "slope_pct_per_bar": 0.26746,
           "up_bars": 3,
           "down_bars": 2,
           "lower_highs": 1,
-          "lower_lows": 1,
+          "lower_lows": 0,
           "higher_highs": 3,
-          "higher_lows": 3
+          "higher_lows": 4
         }
       },
       "structure_location_first": {
@@ -3414,31 +3714,33 @@
         "selected": false,
         "side": "NONE",
         "diagnostic_side": "LONG",
-        "pattern": "HIGHER_LOW",
-        "mode": "3m_REFERENCE_1M_RECLAIM_V2_3_BALANCED_STRUCTURE_RELEASE",
+        "pattern": "NONE",
+        "mode": "NONE",
         "eligible": false,
         "detector_eligible": false,
         "execution_eligible": false,
         "qualitative_gate_passed": true,
         "rsi_lane_allowed": true,
-        "native_confirmation_floor_passed": true,
-        "execution_gate_missing": [],
+        "native_confirmation_floor_passed": false,
+        "execution_gate_missing": [
+          "native confirmations 0/4"
+        ],
         "confidence": 0,
-        "confirmation_count": 4,
+        "confirmation_count": 0,
         "required_confirmations": 4,
-        "reference_swing": 1016.53,
-        "impulse_extreme": 1035.72,
-        "pullback_extreme": 1032.32,
-        "rejection_move_pct": 0.116243,
+        "reference_swing": null,
+        "impulse_extreme": null,
+        "pullback_extreme": null,
+        "rejection_move_pct": null,
         "resumption_confirmed": false,
-        "pullback_retrace_ratio": 0.177176,
-        "pullback_retrace_max_allowed": 0.7,
-        "near_dynamic_sr": true,
-        "order_flow_state": "BUY_PRESSURE",
-        "order_flow_aligned": true,
+        "pullback_retrace_ratio": null,
+        "pullback_retrace_max_allowed": null,
+        "near_dynamic_sr": false,
+        "order_flow_state": "BALANCED",
+        "order_flow_aligned": false,
         "order_flow_balanced": false,
         "order_flow_opposing": false,
-        "order_flow_acceptable": true,
+        "order_flow_acceptable": false,
         "balanced_flow_release_confirmed": false,
         "balanced_flow_strong_structure_release_confirmed": false,
         "structure_3m_aligned": false,
@@ -3446,11 +3748,11 @@
         "structure_3m_5m_coherent": false,
         "structure_3m_5m_partial_aligned": false,
         "flexible_trend_gate_confirmed": false,
-        "regime_trend_gate_passed": true,
-        "regime_trend_gate_reason": "STRONG_FAST_RANGE_RANGE_WITH_DIRECTIONAL_FLOW",
+        "regime_trend_gate_passed": false,
+        "regime_trend_gate_reason": "BLOCK_HIGH_VOLATILITY_RANGE_RANGE",
         "opposing_flow_absorption": false,
         "triple_trend_conflict": false,
-        "countertrend_status": "WITH_TREND_CONFIRMED",
+        "countertrend_status": "NONE",
         "countertrend_release_confirmed": false,
         "micro_structure_reversal_confirmed": false,
         "micro_bos_close_confirmed": false,
@@ -3466,19 +3768,10 @@
         "strong_resumption_release_confirmed": false,
         "flow_exhaustion_confirmation": false,
         "fast_trend_opposing": false,
-        "supertrend_5m_opposing": true,
-        "supertrend_15m_opposing": true,
-        "confirmations": [
-          "real trend gate: STRONG_FAST_RANGE_RANGE_WITH_DIRECTIONAL_FLOW",
-          "HIGHER_LOW above reference swing",
-          "BUY order flow aligned",
-          "pullback at/near dynamic support"
-        ],
-        "missing": [
-          "controlled pullback retrace 20%-70%",
-          "bullish reclaim/resumption",
-          "SPC release: sweep/reclaim OR micro-BOS+retest OR strong resumption OR clean continuation structure+flow"
-        ]
+        "supertrend_5m_opposing": false,
+        "supertrend_15m_opposing": false,
+        "confirmations": [],
+        "missing": []
       },
       "capitulation_exhaustion_reversal": {
         "enabled": true,
@@ -3486,27 +3779,28 @@
         "stage": "NONE",
         "possible_short_trap": false,
         "eligible": false,
-        "confidence": 35,
-        "sweep_low": 1029.26,
-        "reclaim_level": 1031.83315,
-        "vertical_move_pct": 0.445897,
-        "rebound_pct": 0.41389,
-        "climax_volume_ratio": 1.0176,
+        "confidence": 20,
+        "sweep_low": 994.08,
+        "reclaim_level": 996.5652,
+        "vertical_move_pct": 0.459611,
+        "rebound_pct": 0.303798,
+        "climax_volume_ratio": 0.64337,
         "climax_confirmed": false,
         "seller_exhaustion": true,
-        "order_flow_reversal": true,
+        "order_flow_reversal": false,
         "book_reversal": false,
         "oi_supportive": false,
         "micro_recovery": true,
-        "entry_confirmation_count": 4,
+        "entry_confirmation_count": 3,
         "confirmations": [
           "sweep low reclaimed / no fresh low",
           "selling pressure exhausting",
-          "order flow reversal",
           "1m/3m micro recovery"
         ],
         "missing": [
-          "volume climax >= configured ratio"
+          "volume climax >= configured ratio",
+          "flow/book/OI reversal confirmation",
+          "rebound >= 0.35%"
         ],
         "execution_mode": "WATCH_ONLY"
       },
@@ -3515,8 +3809,8 @@
         "impulse_eligible": false,
         "impulse_side": "NONE",
         "diagnostic_side": "LONG",
-        "impulse_confidence": 35,
-        "primary_aligned_count": 2,
+        "impulse_confidence": 20,
+        "primary_aligned_count": 1,
         "detector_eligible": false,
         "structural_impulse_seed_release_confirmed": false,
         "range_range_structural_impulse_release_confirmed": false,
@@ -3532,20 +3826,19 @@
         "session_vwap_aligned": false,
         "micro_aligned_count": 0,
         "micro_neutral_count": 2,
-        "order_flow_strong": true,
+        "order_flow_strong": false,
         "sampled_fast_strong": false,
         "anti_chase_extension_pct": null,
         "anti_chase_allowed": false,
         "first_barrier_min_r": 0.65,
         "reasons": [
-          "fast trend STRONG",
-          "directional order flow strong",
-          "strong order flow substitutes breakout volume"
+          "fast trend STRONG"
         ],
         "missing": [
           "dynamic S/R breakout OR recent 1m micro-break",
           "at least one immediate context confirmation: Supertrend 5m OR Session VWAP",
           "3m/5m coherent, directional+neutral, or protected structural-impulse RANGE/RANGE release",
+          "strong directional order flow",
           "break body >= 45%",
           "anti-chase <= 0.55%"
         ]
@@ -3561,11 +3854,11 @@
         "confirmations": 3,
         "confirmation_sources": [
           "FAST_STRUCTURAL_SEED",
-          "STRONG_FAST_TREND",
-          "DIRECTIONAL_ORDER_FLOW"
+          "PULLBACK_RESUMPTION_OR_FAST_BREAKOUT",
+          "STRONG_FAST_TREND"
         ],
         "generic_momentum_confirmations": 1,
-        "confidence": 18,
+        "confidence": 50,
         "minimum_confirmations": 4,
         "structure_3m_aligned": true,
         "structure_5m_aligned": true,
@@ -3575,17 +3868,17 @@
         "classic_structure_5m_aligned": false,
         "fast_3m_strong": true,
         "early_breakout_seed": false,
-        "early_breakout_flow_strong": true,
-        "volume_acceleration": 1.1798,
+        "early_breakout_flow_strong": false,
+        "volume_acceleration": 0.982668,
         "fast_trend_aligned": true,
         "fast_trend_confidence": "STRONG",
-        "entry_mode": "NONE",
-        "continuation_pattern_confirmed": false,
+        "entry_mode": "PULLBACK_RESUMPTION",
+        "continuation_pattern_confirmed": true,
         "pullback_detected": true,
-        "pullback_resume_confirmed": false,
+        "pullback_resume_confirmed": true,
         "pullback_1m_detected": true,
-        "pullback_resume_1m_confirmed": false,
-        "pullback_retrace_pct": 0.328274,
+        "pullback_resume_1m_confirmed": true,
+        "pullback_retrace_pct": 0.241374,
         "breakout_acceleration": {
           "confirmed": false,
           "side": "LONG",
@@ -3601,8 +3894,8 @@
           "flexible_seed_ok": true,
           "flexible_seed_mode": "FAST_3M_PLUS_FAST_5M",
           "fast3_strong": true,
-          "volume_acceleration": 1.1798,
-          "strong_directional_flow": true,
+          "volume_acceleration": 0.982668,
+          "strong_directional_flow": false,
           "level_hold_without_retest": false,
           "micro_pause_confirmed": false,
           "post_break_bars": 0,
@@ -3612,7 +3905,7 @@
         "retest_required_for_fast_lane": false,
         "session_vwap_aligned": false,
         "supertrend_5m_aligned": false,
-        "order_flow_state": "BUY_PRESSURE",
+        "order_flow_state": "BALANCED",
         "order_flow_available": true,
         "order_flow_opposing": false,
         "order_flow_acceptable": true,
@@ -3622,12 +3915,12 @@
         "reasons": [
           "FAST structural seed FAST_3M_PLUS_FAST_5M",
           "fast trend UP (STRONG)",
+          "real 1m pullback + resumption",
           "Session VWAP context-only / not aligned",
           "Supertrend 5m context-only / not aligned",
-          "directional order flow aligned (BUY_PRESSURE)"
+          "order flow BALANCED context-only / non-opposing"
         ],
         "missing": [
-          "real pullback + resumption OR FAST breakout acceleration",
           "minimum 4 FAST-native confirmations"
         ],
         "supertrend_15m_context_only": true,
@@ -3709,11 +4002,11 @@
           "direction_15m": "RANGE"
         },
         "order_flow": {
-          "state": "BUY_PRESSURE",
+          "state": "BALANCED",
           "acceptable": true,
           "source_timeframe": "1m",
-          "taker_delta_ratio": 0.2918507969087063,
-          "trade_count": 533,
+          "taker_delta_ratio": -0.18202876998312695,
+          "trade_count": 468,
           "fallback_used": false,
           "unavailable_1m": false
         },
@@ -3731,7 +4024,7 @@
       },
       "continuation_conflict": {
         "active": false,
-        "order_flow": "BUY_PRESSURE",
+        "order_flow": "BALANCED",
         "supertrend_15m": "BEARISH",
         "reasons": []
       },
@@ -3744,10 +4037,10 @@
         "zone_high": null,
         "zone_score": null,
         "level_type": null,
-        "volume_ratio": 1.0407,
+        "volume_ratio": 0.183152,
         "volume_confirmed": false,
-        "body_ratio": 0.196154,
-        "body_confirmed": false,
+        "body_ratio": 0.535211,
+        "body_confirmed": true,
         "buffer_pct": 0.05,
         "fake_break_risk": false,
         "trade_eligible": false,
@@ -3790,13 +4083,13 @@
           "no execution lane selected after native lane arbitration"
         ],
         "long_count": 1,
-        "short_count": 2
+        "short_count": 1
       },
       "entry_zone": null,
       "current_distance_from_entry_pct": null,
       "stop": null,
       "stop_basis": null,
-      "atr_5m": 8.0037,
+      "atr_5m": 5.0689,
       "atr_floor_risk": null,
       "stop_distance_pct": null,
       "tp1": null,
@@ -3817,12 +4110,8 @@
       "scalp_classification": "NO_SETUP",
       "setup_missed": false,
       "hard_veto": false,
-      "supporting_factors": [
-        "BUY_PRESSURE",
-        "ASK_DOMINANT"
-      ],
+      "supporting_factors": [],
       "contradicting_factors": [
-        "setup in middle of evident range",
         "high realized volatility"
       ],
       "missing_confirmations": [
@@ -3830,131 +4119,164 @@
       ],
       "veto_reasons": [],
       "hard_veto_reasons": [],
-      "generated_at": "2026-12-31T22:18:28.596Z",
-      "generated_at_ms": 1798755508596,
+      "generated_at": "2027-01-01T02:54:14.672Z",
+      "generated_at_ms": 1798772054672,
       "data_quality": "OK",
       "order_flow": {
-        "state": "BUY_PRESSURE",
+        "state": "BALANCED",
         "source_timeframe": "1m",
-        "taker_delta_ratio": 0.2918507969087063,
-        "trade_count": 533,
+        "taker_delta_ratio": -0.18202876998312695,
+        "trade_count": 468,
         "fallback_used": false,
         "unavailable_1m": false,
-        "divergence": "PRICE_DOWN_DELTA_UP"
+        "divergence": "PRICE_UP_DELTA_DOWN"
       },
-      "orderbook_confirmation": "ASK_DOMINANT",
+      "orderbook_confirmation": "BALANCED",
       "liquidation_flow": "NO_SIGNIFICANT_LIQUIDATION",
       "liquidity_map": [
         {
-          "name": "sr_resistance_zone",
-          "price": 1036.578,
-          "type": "RESISTANCE_ZONE",
-          "distance_pct": 0.2958820342131796,
-          "strength": 23.34432282958733,
-          "touches": 5,
-          "zone_low": 1035.3753688,
-          "zone_high": 1037.3946312,
+          "name": "sr_support_zone",
+          "price": 977,
+          "type": "SUPPORT_ZONE",
+          "distance_pct": -2.0158459532644724,
+          "strength": 11.113069076293339,
+          "touches": 2,
+          "zone_low": 976.6092,
+          "zone_high": 977.3908,
           "has_15m": true
         },
         {
           "name": "sr_support_zone",
-          "price": 1020.9033333333333,
+          "price": 1006,
           "type": "SUPPORT_ZONE",
-          "distance_pct": -1.2207472198570546,
-          "strength": 13.685674824800799,
-          "touches": 3,
-          "zone_low": 1019.8916386666666,
-          "zone_high": 1022.5183613333334,
+          "distance_pct": 0.892588506669334,
+          "strength": 10.133699156384317,
+          "touches": 2,
+          "zone_low": 1005.5976,
+          "zone_high": 1006.4024,
           "has_15m": true
         },
         {
           "name": "sr_resistance_zone",
-          "price": 1063.89,
+          "price": 1022.78,
           "type": "RESISTANCE_ZONE",
-          "distance_pct": 2.938501431999385,
-          "strength": 11.400332208301599,
+          "distance_pct": 2.5754688596931086,
+          "strength": 10.023350921973748,
           "touches": 2,
-          "zone_low": 1063.4644440000002,
-          "zone_high": 1064.315556,
+          "zone_low": 1022.3708879999999,
+          "zone_high": 1023.189112,
           "has_15m": true
         },
         {
-          "name": "sr_resistance_zone",
-          "price": 1033.71,
-          "type": "RESISTANCE_ZONE",
-          "distance_pct": 0.018383775834052152,
-          "strength": 8.473468382111959,
+          "name": "sr_support_zone",
+          "price": 981.33,
+          "type": "SUPPORT_ZONE",
+          "distance_pct": -1.5815866011433144,
+          "strength": 10.02333175901349,
           "touches": 2,
-          "zone_low": 1033.086516,
-          "zone_high": 1034.333484,
+          "zone_low": 980.9374680000001,
+          "zone_high": 981.722532,
+          "has_15m": true
+        },
+        {
+          "name": "sr_support_zone",
+          "price": 1008.8299999999999,
+          "type": "SUPPORT_ZONE",
+          "distance_pct": 1.1764115936214958,
+          "strength": 9.081406491239848,
+          "touches": 2,
+          "zone_low": 1007.736468,
+          "zone_high": 1009.923532,
+          "has_15m": false
+        },
+        {
+          "name": "sr_resistance_zone",
+          "price": 992.37,
+          "type": "RESISTANCE_ZONE",
+          "distance_pct": -0.474375689499551,
+          "strength": 8.935292955622234,
+          "touches": 2,
+          "zone_low": 991.893052,
+          "zone_high": 992.846948,
           "has_15m": false
         },
         {
           "name": "sr_support_zone",
           "price": 1016.53,
           "type": "SUPPORT_ZONE",
-          "distance_pct": -1.6438965864230992,
-          "strength": 6.350209808743165,
+          "distance_pct": 1.9486510881556507,
+          "strength": 6.507180887954204,
           "touches": 1,
           "zone_low": 1016.123388,
           "zone_high": 1016.936612,
-          "has_15m": false
-        },
-        {
-          "name": "sr_resistance_zone",
-          "price": 1029.88,
-          "type": "RESISTANCE_ZONE",
-          "distance_pct": -0.35219444229428465,
-          "strength": 6.182588134505726,
-          "touches": 1,
-          "zone_low": 1029.4680480000002,
-          "zone_high": 1030.291952,
           "has_15m": true
         },
         {
           "name": "sr_resistance_zone",
-          "price": 1027.49,
+          "price": 1063.89,
           "type": "RESISTANCE_ZONE",
-          "distance_pct": -0.5834429909435723,
-          "strength": 5.563996725068511,
+          "distance_pct": 6.698425433757915,
+          "strength": 6.348416537417188,
           "touches": 1,
-          "zone_low": 1027.079004,
-          "zone_high": 1027.900996,
+          "zone_low": 1063.4644440000002,
+          "zone_high": 1064.315556,
+          "has_15m": true
+        },
+        {
+          "name": "sr_resistance_zone",
+          "price": 989.81,
+          "type": "RESISTANCE_ZONE",
+          "distance_pct": -0.7311202487212953,
+          "strength": 5.777850928493938,
+          "touches": 1,
+          "zone_low": 989.4140759999999,
+          "zone_high": 990.205924,
           "has_15m": false
         },
         {
           "name": "sr_support_zone",
-          "price": 1025.34,
+          "price": 1002.35,
           "type": "SUPPORT_ZONE",
-          "distance_pct": -0.7914699280130111,
-          "strength": 5.256437040680313,
+          "distance_pct": 0.5265269280914753,
+          "strength": 5.028628116626741,
           "touches": 1,
-          "zone_low": 1024.929864,
-          "zone_high": 1025.7501359999999,
+          "zone_low": 1001.94906,
+          "zone_high": 1002.75094,
           "has_15m": false
         },
         {
-          "name": "sr_support_zone",
-          "price": 1027.44,
-          "type": "SUPPORT_ZONE",
-          "distance_pct": -0.5882808266893691,
-          "strength": 4.542573547008553,
+          "name": "sr_resistance_zone",
+          "price": 1010.45,
+          "type": "RESISTANCE_ZONE",
+          "distance_pct": 1.3388827600040232,
+          "strength": 4.8027710331383915,
           "touches": 1,
-          "zone_low": 1027.0290240000002,
-          "zone_high": 1027.850976,
+          "zone_low": 1010.04582,
+          "zone_high": 1010.85418,
+          "has_15m": false
+        },
+        {
+          "name": "sr_resistance_zone",
+          "price": 1013.11,
+          "type": "RESISTANCE_ZONE",
+          "distance_pct": 1.6056564035703547,
+          "strength": 4.540623030271249,
+          "touches": 1,
+          "zone_low": 1012.704756,
+          "zone_high": 1013.515244,
           "has_15m": false
         },
         {
           "name": "largest_bid_wall",
-          "price": 1033,
+          "price": 997,
           "type": "ORDERBOOK_BID_LIQUIDITY",
-          "distance_pct": -0.05031349175632638
+          "distance_pct": -0.01002908434459826
         },
         {
           "name": "largest_ask_wall",
-          "price": 1033.52,
+          "price": 997.66,
           "type": "ORDERBOOK_ASK_LIQUIDITY",
-          "distance_pct": 0
+          "distance_pct": 0.05616287232974582
         }
       ],
       "hybrid_arbitration": {
@@ -3962,121 +4284,132 @@
         "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
         "tape": {
           "ready": true,
-          "side": null,
-          "age_seconds": 19.67,
-          "delta": 0.9049438738953905,
-          "late_delta": -0.9751937984496124,
-          "book": -0.9455813416428784,
+          "side": "LONG",
+          "age_seconds": 5.871,
+          "delta": 0.1297205035203755,
+          "late_delta": 0.05429553264604811,
+          "book": 0.08174447657906435,
           "source": "ZEC_PERSISTENT_WS_12S",
-          "last_mid": 1033.5149999999999
+          "last_mid": 997.105
         },
         "selected_lane": null,
-        "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-        "range": null,
+        "reason": "WAIT_ST5_OPPOSITION_QUALITY",
+        "range": {
+          "qualified": true,
+          "reason": "BOUNDED_TWO_SIDED_15M_RANGE",
+          "rail_high": 1045.06,
+          "rail_low": 977,
+          "width_atr": 5.79513807761893,
+          "efficiency": 0.3652748236874516,
+          "slope": -0.21809110093262732,
+          "high_tests": 2,
+          "low_tests": 3,
+          "tolerance": 6.805999999999995
+        },
         "sweep": null,
         "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
         "native_preserved": false
       },
       "data_context": {
-        "last_price": 1033.52,
-        "spread_bps": 0.09675718301128582,
-        "realized_volatility_bps": 221.5315896109272,
+        "last_price": 997.1,
+        "spread_bps": 0.10029034053576008,
+        "realized_volatility_bps": 92.72529300212105,
         "moving_averages_1m": {
-          "ma50": 1037.5590000000002,
-          "ma100": 1035.1838000000002,
-          "ma200": 1032.5404500000002
+          "ma50": 989.8988,
+          "ma100": 989.2965999999998,
+          "ma200": 999.7691500000005
         },
-        "technical_last_closed_1m_close": 1034.29,
+        "technical_last_closed_1m_close": 997.02,
         "persistent_ws_microstructure": {
           "status": "ok",
           "version": "ZEC_PERSISTENT_WS_MICROSTRUCTURE_V1_44_0_4_3_FRESH_WINDOW_CANONICAL_TRADE_FIX_FAKE_IMPULSE_VETO_2026_10_08",
-          "generated_at_ms": 1798755488926,
+          "generated_at_ms": 1798772048801,
           "window_ms": 12000,
-          "book_samples": 113,
-          "trade_count": 91,
-          "raw_trade_count": 91,
-          "canonical_trade_count": 91,
+          "book_samples": 118,
+          "trade_count": 76,
+          "raw_trade_count": 76,
+          "canonical_trade_count": 76,
           "invalid_trade_rows": 0,
           "duplicate_trade_rows": 0,
-          "late_trade_count": 37,
-          "valid_trade_volume": 20935,
-          "late_trade_volume": 645,
+          "late_trade_count": 59,
+          "valid_trade_volume": 9374,
+          "late_trade_volume": 4365,
           "trade_normalization": "CANONICAL_OKX_WS_V2_SZ_SIZE_CASE_INSENSITIVE_SIDE_LEGACY_MIGRATION",
           "trade_delta_ready": true,
           "late_delta_ready": true,
-          "avg_book_imbalance": -0.9455813416428784,
-          "positive_book_fraction": 0.008849557522123894,
-          "negative_book_fraction": 0.9911504424778761,
-          "avg_spread_bps": 0.09671090125897287,
-          "max_spread_bps": 0.09675718301128582,
-          "avg_microprice_edge_bps": -0.04134977807188066,
-          "trade_delta_ratio": 0.9049438738953905,
-          "second_half_delta_ratio": -0.9751937984496124,
-          "price_drift_bps": -6.285263956912978,
-          "first_mid": 1034.165,
-          "last_mid": 1033.5149999999999,
+          "avg_book_imbalance": 0.08174447657906435,
+          "positive_book_fraction": 0.5932203389830508,
+          "negative_book_fraction": 0.4067796610169492,
+          "avg_spread_bps": 0.10028980469799958,
+          "max_spread_bps": 0.10030039969700158,
+          "avg_microprice_edge_bps": 0.008983882135135539,
+          "trade_delta_ratio": 0.1297205035203755,
+          "second_half_delta_ratio": 0.05429553264604811,
+          "price_drift_bps": 0.4011774558325045,
+          "first_mid": 997.065,
+          "last_mid": 997.105,
           "observed_minute_extremes": [
             {
-              "start_ms": 1798755060000,
-              "low": 1030,
-              "high": 1032.74,
-              "first_seen_ms": 1798755060171,
-              "last_seen_ms": 1798755119996
+              "start_ms": 1798771620000,
+              "low": 994.6,
+              "high": 996.4,
+              "first_seen_ms": 1798771620015,
+              "last_seen_ms": 1798771679840
             },
             {
-              "start_ms": 1798755120000,
-              "low": 1031.7,
-              "high": 1033.42,
-              "first_seen_ms": 1798755120209,
-              "last_seen_ms": 1798755179850
+              "start_ms": 1798771680000,
+              "low": 994.83,
+              "high": 996.79,
+              "first_seen_ms": 1798771680009,
+              "last_seen_ms": 1798771739404
             },
             {
-              "start_ms": 1798755180000,
-              "low": 1032.65,
-              "high": 1034.99,
-              "first_seen_ms": 1798755180206,
-              "last_seen_ms": 1798755239142
+              "start_ms": 1798771740000,
+              "low": 996.2,
+              "high": 997.6,
+              "first_seen_ms": 1798771740190,
+              "last_seen_ms": 1798771799993
             },
             {
-              "start_ms": 1798755240000,
-              "low": 1033.74,
-              "high": 1035.72,
-              "first_seen_ms": 1798755240095,
-              "last_seen_ms": 1798755299720
+              "start_ms": 1798771800000,
+              "low": 996.04,
+              "high": 997.06,
+              "first_seen_ms": 1798771800264,
+              "last_seen_ms": 1798771859997
             },
             {
-              "start_ms": 1798755300000,
-              "low": 1032.82,
-              "high": 1034.8,
-              "first_seen_ms": 1798755300589,
-              "last_seen_ms": 1798755359478
+              "start_ms": 1798771860000,
+              "low": 996.25,
+              "high": 998.45,
+              "first_seen_ms": 1798771860134,
+              "last_seen_ms": 1798771919375
             },
             {
-              "start_ms": 1798755360000,
-              "low": 1032.59,
-              "high": 1034.8,
-              "first_seen_ms": 1798755360505,
-              "last_seen_ms": 1798755419921
+              "start_ms": 1798771920000,
+              "low": 996.29,
+              "high": 998.33,
+              "first_seen_ms": 1798771920406,
+              "last_seen_ms": 1798771979998
             },
             {
-              "start_ms": 1798755420000,
-              "low": 1032.32,
-              "high": 1034.92,
-              "first_seen_ms": 1798755420017,
-              "last_seen_ms": 1798755479120
+              "start_ms": 1798771980000,
+              "low": 996.64,
+              "high": 997.35,
+              "first_seen_ms": 1798771980306,
+              "last_seen_ms": 1798772039494
             },
             {
-              "start_ms": 1798755480000,
-              "low": 1033.52,
-              "high": 1034.29,
-              "first_seen_ms": 1798755480405,
-              "last_seen_ms": 1798755486433
+              "start_ms": 1798772040000,
+              "low": 997,
+              "high": 997.34,
+              "first_seen_ms": 1798772040405,
+              "last_seen_ms": 1798772048621
             }
           ],
           "no_extra_market_fetches": true,
           "no_extra_websocket_sessions": true
         },
-        "persistent_ws_microstructure_age_seconds": 19.67,
+        "persistent_ws_microstructure_age_seconds": 5.871,
         "persistent_ws_microstructure_source": "D1_CACHE",
         "persistent_ws_microstructure_refresh_attempted": false,
         "persistent_ws_microstructure_refresh_error": null
@@ -4179,7 +4512,7 @@
         "soft_stop_breach_checks": 0,
         "active_tp1": null,
         "opened_at": null,
-        "closed_at": "2026-12-30T21:15:08.000Z",
+        "closed_at": "2027-01-01T02:37:08.000Z",
         "close_reason": "SETUP_INVALIDATED",
         "just_closed_reason": null
       },
@@ -4306,7 +4639,7 @@
     "raw_trap": "NO_TRAP",
     "sweep": "NO_SWEEP",
     "trigger": "NO_TRIGGER",
-    "rsi_5m": 50.4788,
+    "rsi_5m": 52.202,
     "rsi_filter": {
       "period": 14,
       "overbought": 70,
@@ -4322,59 +4655,59 @@
       "multiplier": 3,
       "execution_policy": "LEAN_CORE__STRUCTURE_ST1_ST3_HARD__FAST_IMPULSE_PROTECTED_ST3_TRANSITION__4CONF__CONF40_45HV__RR150",
       "1m": {
-        "direction": "BEARISH",
-        "value": 1037.11,
-        "atr": 2.5639
+        "direction": "BULLISH",
+        "value": 991.94,
+        "atr": 1.842
       },
       "3m": {
-        "direction": "BEARISH",
-        "value": 1045,
-        "atr": 5.6866
+        "direction": "BULLISH",
+        "value": 986.9,
+        "atr": 3.4844
       },
       "5m": {
         "direction": "BEARISH",
-        "value": 1052.02,
-        "atr": 8.0037
+        "value": 1000.83,
+        "atr": 5.0689
       },
       "15m": {
         "direction": "BEARISH",
-        "value": 1058.07,
-        "atr": 13.5998,
+        "value": 1020.73,
+        "atr": 11.4934,
         "context_only": true
       }
     },
     "support_resistance": {
       "nearest_support": {
-        "center": 1027.44,
-        "low": 1027.03,
-        "high": 1027.85,
-        "score": 4.5425,
-        "touches": 1,
-        "has_15m": false
+        "center": 981.33,
+        "low": 980.94,
+        "high": 981.72,
+        "score": 10.0233,
+        "touches": 2,
+        "has_15m": true
       },
       "nearest_resistance": {
-        "center": 1033.71,
-        "low": 1033.09,
-        "high": 1034.33,
-        "score": 8.4734,
-        "touches": 2,
+        "center": 1010.45,
+        "low": 1010.05,
+        "high": 1010.85,
+        "score": 4.8028,
+        "touches": 1,
         "has_15m": false
       },
       "broken_level": null,
       "next_resistance_after_break": {
-        "center": 1033.71,
-        "low": 1033.09,
-        "high": 1034.33,
-        "score": 8.4734
+        "center": 1010.45,
+        "low": 1010.05,
+        "high": 1010.85,
+        "score": 4.8028
       },
       "next_support_after_break": {
-        "center": 1027.44,
-        "low": 1027.03,
-        "high": 1027.85,
-        "score": 4.5425
+        "center": 981.33,
+        "low": 980.94,
+        "high": 981.72,
+        "score": 10.0233
       },
-      "support_zones_count": 4,
-      "resistance_zones_count": 3
+      "support_zones_count": 2,
+      "resistance_zones_count": 4
     },
     "breakout_role": "CONTEXT",
     "fast_trend": {
@@ -4382,25 +4715,25 @@
       "confidence": "STRONG",
       "3m": {
         "direction": "UP",
-        "move_pct": 0.397985,
-        "slope_pct_per_bar": 0.079597,
+        "move_pct": 0.442259,
+        "slope_pct_per_bar": 0.088452,
         "up_bars": 5,
         "down_bars": 1,
         "lower_highs": 2,
-        "lower_lows": 0,
+        "lower_lows": 1,
         "higher_highs": 3,
-        "higher_lows": 5
+        "higher_lows": 4
       },
       "5m": {
         "direction": "UP",
-        "move_pct": 0.548457,
-        "slope_pct_per_bar": 0.137114,
+        "move_pct": 1.0698,
+        "slope_pct_per_bar": 0.26746,
         "up_bars": 3,
         "down_bars": 2,
         "lower_highs": 1,
-        "lower_lows": 1,
+        "lower_lows": 0,
         "higher_highs": 3,
-        "higher_lows": 3
+        "higher_lows": 4
       }
     },
     "structure_location_first": {
@@ -4409,31 +4742,33 @@
       "selected": false,
       "side": "NONE",
       "diagnostic_side": "LONG",
-      "pattern": "HIGHER_LOW",
-      "mode": "3m_REFERENCE_1M_RECLAIM_V2_3_BALANCED_STRUCTURE_RELEASE",
+      "pattern": "NONE",
+      "mode": "NONE",
       "eligible": false,
       "detector_eligible": false,
       "execution_eligible": false,
       "qualitative_gate_passed": true,
       "rsi_lane_allowed": true,
-      "native_confirmation_floor_passed": true,
-      "execution_gate_missing": [],
+      "native_confirmation_floor_passed": false,
+      "execution_gate_missing": [
+        "native confirmations 0/4"
+      ],
       "confidence": 0,
-      "confirmation_count": 4,
+      "confirmation_count": 0,
       "required_confirmations": 4,
-      "reference_swing": 1016.53,
-      "impulse_extreme": 1035.72,
-      "pullback_extreme": 1032.32,
-      "rejection_move_pct": 0.116243,
+      "reference_swing": null,
+      "impulse_extreme": null,
+      "pullback_extreme": null,
+      "rejection_move_pct": null,
       "resumption_confirmed": false,
-      "pullback_retrace_ratio": 0.177176,
-      "pullback_retrace_max_allowed": 0.7,
-      "near_dynamic_sr": true,
-      "order_flow_state": "BUY_PRESSURE",
-      "order_flow_aligned": true,
+      "pullback_retrace_ratio": null,
+      "pullback_retrace_max_allowed": null,
+      "near_dynamic_sr": false,
+      "order_flow_state": "BALANCED",
+      "order_flow_aligned": false,
       "order_flow_balanced": false,
       "order_flow_opposing": false,
-      "order_flow_acceptable": true,
+      "order_flow_acceptable": false,
       "balanced_flow_release_confirmed": false,
       "balanced_flow_strong_structure_release_confirmed": false,
       "structure_3m_aligned": false,
@@ -4441,11 +4776,11 @@
       "structure_3m_5m_coherent": false,
       "structure_3m_5m_partial_aligned": false,
       "flexible_trend_gate_confirmed": false,
-      "regime_trend_gate_passed": true,
-      "regime_trend_gate_reason": "STRONG_FAST_RANGE_RANGE_WITH_DIRECTIONAL_FLOW",
+      "regime_trend_gate_passed": false,
+      "regime_trend_gate_reason": "BLOCK_HIGH_VOLATILITY_RANGE_RANGE",
       "opposing_flow_absorption": false,
       "triple_trend_conflict": false,
-      "countertrend_status": "WITH_TREND_CONFIRMED",
+      "countertrend_status": "NONE",
       "countertrend_release_confirmed": false,
       "micro_structure_reversal_confirmed": false,
       "micro_bos_close_confirmed": false,
@@ -4461,19 +4796,10 @@
       "strong_resumption_release_confirmed": false,
       "flow_exhaustion_confirmation": false,
       "fast_trend_opposing": false,
-      "supertrend_5m_opposing": true,
-      "supertrend_15m_opposing": true,
-      "confirmations": [
-        "real trend gate: STRONG_FAST_RANGE_RANGE_WITH_DIRECTIONAL_FLOW",
-        "HIGHER_LOW above reference swing",
-        "BUY order flow aligned",
-        "pullback at/near dynamic support"
-      ],
-      "missing": [
-        "controlled pullback retrace 20%-70%",
-        "bullish reclaim/resumption",
-        "SPC release: sweep/reclaim OR micro-BOS+retest OR strong resumption OR clean continuation structure+flow"
-      ]
+      "supertrend_5m_opposing": false,
+      "supertrend_15m_opposing": false,
+      "confirmations": [],
+      "missing": []
     },
     "capitulation_exhaustion_reversal": {
       "enabled": true,
@@ -4481,27 +4807,28 @@
       "stage": "NONE",
       "possible_short_trap": false,
       "eligible": false,
-      "confidence": 35,
-      "sweep_low": 1029.26,
-      "reclaim_level": 1031.83315,
-      "vertical_move_pct": 0.445897,
-      "rebound_pct": 0.41389,
-      "climax_volume_ratio": 1.0176,
+      "confidence": 20,
+      "sweep_low": 994.08,
+      "reclaim_level": 996.5652,
+      "vertical_move_pct": 0.459611,
+      "rebound_pct": 0.303798,
+      "climax_volume_ratio": 0.64337,
       "climax_confirmed": false,
       "seller_exhaustion": true,
-      "order_flow_reversal": true,
+      "order_flow_reversal": false,
       "book_reversal": false,
       "oi_supportive": false,
       "micro_recovery": true,
-      "entry_confirmation_count": 4,
+      "entry_confirmation_count": 3,
       "confirmations": [
         "sweep low reclaimed / no fresh low",
         "selling pressure exhausting",
-        "order flow reversal",
         "1m/3m micro recovery"
       ],
       "missing": [
-        "volume climax >= configured ratio"
+        "volume climax >= configured ratio",
+        "flow/book/OI reversal confirmation",
+        "rebound >= 0.35%"
       ],
       "execution_mode": "WATCH_ONLY"
     },
@@ -4510,8 +4837,8 @@
       "impulse_eligible": false,
       "impulse_side": "NONE",
       "diagnostic_side": "LONG",
-      "impulse_confidence": 35,
-      "primary_aligned_count": 2,
+      "impulse_confidence": 20,
+      "primary_aligned_count": 1,
       "detector_eligible": false,
       "structural_impulse_seed_release_confirmed": false,
       "range_range_structural_impulse_release_confirmed": false,
@@ -4527,20 +4854,19 @@
       "session_vwap_aligned": false,
       "micro_aligned_count": 0,
       "micro_neutral_count": 2,
-      "order_flow_strong": true,
+      "order_flow_strong": false,
       "sampled_fast_strong": false,
       "anti_chase_extension_pct": null,
       "anti_chase_allowed": false,
       "first_barrier_min_r": 0.65,
       "reasons": [
-        "fast trend STRONG",
-        "directional order flow strong",
-        "strong order flow substitutes breakout volume"
+        "fast trend STRONG"
       ],
       "missing": [
         "dynamic S/R breakout OR recent 1m micro-break",
         "at least one immediate context confirmation: Supertrend 5m OR Session VWAP",
         "3m/5m coherent, directional+neutral, or protected structural-impulse RANGE/RANGE release",
+        "strong directional order flow",
         "break body >= 45%",
         "anti-chase <= 0.55%"
       ]
@@ -4556,11 +4882,11 @@
       "confirmations": 3,
       "confirmation_sources": [
         "FAST_STRUCTURAL_SEED",
-        "STRONG_FAST_TREND",
-        "DIRECTIONAL_ORDER_FLOW"
+        "PULLBACK_RESUMPTION_OR_FAST_BREAKOUT",
+        "STRONG_FAST_TREND"
       ],
       "generic_momentum_confirmations": 1,
-      "confidence": 18,
+      "confidence": 50,
       "minimum_confirmations": 4,
       "structure_3m_aligned": true,
       "structure_5m_aligned": true,
@@ -4570,17 +4896,17 @@
       "classic_structure_5m_aligned": false,
       "fast_3m_strong": true,
       "early_breakout_seed": false,
-      "early_breakout_flow_strong": true,
-      "volume_acceleration": 1.1798,
+      "early_breakout_flow_strong": false,
+      "volume_acceleration": 0.982668,
       "fast_trend_aligned": true,
       "fast_trend_confidence": "STRONG",
-      "entry_mode": "NONE",
-      "continuation_pattern_confirmed": false,
+      "entry_mode": "PULLBACK_RESUMPTION",
+      "continuation_pattern_confirmed": true,
       "pullback_detected": true,
-      "pullback_resume_confirmed": false,
+      "pullback_resume_confirmed": true,
       "pullback_1m_detected": true,
-      "pullback_resume_1m_confirmed": false,
-      "pullback_retrace_pct": 0.328274,
+      "pullback_resume_1m_confirmed": true,
+      "pullback_retrace_pct": 0.241374,
       "breakout_acceleration": {
         "confirmed": false,
         "side": "LONG",
@@ -4596,8 +4922,8 @@
         "flexible_seed_ok": true,
         "flexible_seed_mode": "FAST_3M_PLUS_FAST_5M",
         "fast3_strong": true,
-        "volume_acceleration": 1.1798,
-        "strong_directional_flow": true,
+        "volume_acceleration": 0.982668,
+        "strong_directional_flow": false,
         "level_hold_without_retest": false,
         "micro_pause_confirmed": false,
         "post_break_bars": 0,
@@ -4607,7 +4933,7 @@
       "retest_required_for_fast_lane": false,
       "session_vwap_aligned": false,
       "supertrend_5m_aligned": false,
-      "order_flow_state": "BUY_PRESSURE",
+      "order_flow_state": "BALANCED",
       "order_flow_available": true,
       "order_flow_opposing": false,
       "order_flow_acceptable": true,
@@ -4617,12 +4943,12 @@
       "reasons": [
         "FAST structural seed FAST_3M_PLUS_FAST_5M",
         "fast trend UP (STRONG)",
+        "real 1m pullback + resumption",
         "Session VWAP context-only / not aligned",
         "Supertrend 5m context-only / not aligned",
-        "directional order flow aligned (BUY_PRESSURE)"
+        "order flow BALANCED context-only / non-opposing"
       ],
       "missing": [
-        "real pullback + resumption OR FAST breakout acceleration",
         "minimum 4 FAST-native confirmations"
       ],
       "supertrend_15m_context_only": true,
@@ -4704,11 +5030,11 @@
         "direction_15m": "RANGE"
       },
       "order_flow": {
-        "state": "BUY_PRESSURE",
+        "state": "BALANCED",
         "acceptable": true,
         "source_timeframe": "1m",
-        "taker_delta_ratio": 0.2918507969087063,
-        "trade_count": 533,
+        "taker_delta_ratio": -0.18202876998312695,
+        "trade_count": 468,
         "fallback_used": false,
         "unavailable_1m": false
       },
@@ -4726,7 +5052,7 @@
     },
     "continuation_conflict": {
       "active": false,
-      "order_flow": "BUY_PRESSURE",
+      "order_flow": "BALANCED",
       "supertrend_15m": "BEARISH",
       "reasons": []
     },
@@ -4739,10 +5065,10 @@
       "zone_high": null,
       "zone_score": null,
       "level_type": null,
-      "volume_ratio": 1.0407,
+      "volume_ratio": 0.183152,
       "volume_confirmed": false,
-      "body_ratio": 0.196154,
-      "body_confirmed": false,
+      "body_ratio": 0.535211,
+      "body_confirmed": true,
       "buffer_pct": 0.05,
       "fake_break_risk": false,
       "trade_eligible": false,
@@ -4785,13 +5111,13 @@
         "no execution lane selected after native lane arbitration"
       ],
       "long_count": 1,
-      "short_count": 2
+      "short_count": 1
     },
     "entry_zone": null,
     "current_distance_from_entry_pct": null,
     "stop": null,
     "stop_basis": null,
-    "atr_5m": 8.0037,
+    "atr_5m": 5.0689,
     "atr_floor_risk": null,
     "stop_distance_pct": null,
     "tp1": null,
@@ -4812,12 +5138,8 @@
     "scalp_classification": "NO_SETUP",
     "setup_missed": false,
     "hard_veto": false,
-    "supporting_factors": [
-      "BUY_PRESSURE",
-      "ASK_DOMINANT"
-    ],
+    "supporting_factors": [],
     "contradicting_factors": [
-      "setup in middle of evident range",
       "high realized volatility"
     ],
     "missing_confirmations": [
@@ -4825,131 +5147,164 @@
     ],
     "veto_reasons": [],
     "hard_veto_reasons": [],
-    "generated_at": "2026-12-31T22:18:29.203Z",
-    "generated_at_ms": 1798755509203,
+    "generated_at": "2027-01-01T02:54:15.095Z",
+    "generated_at_ms": 1798772055095,
     "data_quality": "OK",
     "order_flow": {
-      "state": "BUY_PRESSURE",
+      "state": "BALANCED",
       "source_timeframe": "1m",
-      "taker_delta_ratio": 0.2918507969087063,
-      "trade_count": 533,
+      "taker_delta_ratio": -0.18202876998312695,
+      "trade_count": 468,
       "fallback_used": false,
       "unavailable_1m": false,
-      "divergence": "PRICE_DOWN_DELTA_UP"
+      "divergence": "PRICE_UP_DELTA_DOWN"
     },
-    "orderbook_confirmation": "ASK_DOMINANT",
+    "orderbook_confirmation": "BALANCED",
     "liquidation_flow": "NO_SIGNIFICANT_LIQUIDATION",
     "liquidity_map": [
       {
-        "name": "sr_resistance_zone",
-        "price": 1036.578,
-        "type": "RESISTANCE_ZONE",
-        "distance_pct": 0.2958820342131796,
-        "strength": 23.34429472773548,
-        "touches": 5,
-        "zone_low": 1035.3753688,
-        "zone_high": 1037.3946312,
+        "name": "sr_support_zone",
+        "price": 977,
+        "type": "SUPPORT_ZONE",
+        "distance_pct": -2.0158459532644724,
+        "strength": 11.113049492960005,
+        "touches": 2,
+        "zone_low": 976.6092,
+        "zone_high": 977.3908,
         "has_15m": true
       },
       {
         "name": "sr_support_zone",
-        "price": 1020.9033333333333,
+        "price": 1006,
         "type": "SUPPORT_ZONE",
-        "distance_pct": -1.2207472198570546,
-        "strength": 13.685646722948945,
-        "touches": 3,
-        "zone_low": 1019.8916386666666,
-        "zone_high": 1022.5183613333334,
+        "distance_pct": 0.892588506669334,
+        "strength": 10.133679573050983,
+        "touches": 2,
+        "zone_low": 1005.5976,
+        "zone_high": 1006.4024,
         "has_15m": true
       },
       {
         "name": "sr_resistance_zone",
-        "price": 1063.89,
+        "price": 1022.78,
         "type": "RESISTANCE_ZONE",
-        "distance_pct": 2.938501431999385,
-        "strength": 11.400304106449747,
+        "distance_pct": 2.5754688596931086,
+        "strength": 10.023331338640414,
         "touches": 2,
-        "zone_low": 1063.4644440000002,
-        "zone_high": 1064.315556,
+        "zone_low": 1022.3708879999999,
+        "zone_high": 1023.189112,
         "has_15m": true
       },
       {
-        "name": "sr_resistance_zone",
-        "price": 1033.71,
-        "type": "RESISTANCE_ZONE",
-        "distance_pct": 0.018383775834052152,
-        "strength": 8.473440280260107,
+        "name": "sr_support_zone",
+        "price": 981.33,
+        "type": "SUPPORT_ZONE",
+        "distance_pct": -1.5815866011433144,
+        "strength": 10.023312175680156,
         "touches": 2,
-        "zone_low": 1033.086516,
-        "zone_high": 1034.333484,
+        "zone_low": 980.9374680000001,
+        "zone_high": 981.722532,
+        "has_15m": true
+      },
+      {
+        "name": "sr_support_zone",
+        "price": 1008.8299999999999,
+        "type": "SUPPORT_ZONE",
+        "distance_pct": 1.1764115936214958,
+        "strength": 9.081386907906515,
+        "touches": 2,
+        "zone_low": 1007.736468,
+        "zone_high": 1009.923532,
+        "has_15m": false
+      },
+      {
+        "name": "sr_resistance_zone",
+        "price": 992.37,
+        "type": "RESISTANCE_ZONE",
+        "distance_pct": -0.474375689499551,
+        "strength": 8.9352733722889,
+        "touches": 2,
+        "zone_low": 991.893052,
+        "zone_high": 992.846948,
         "has_15m": false
       },
       {
         "name": "sr_support_zone",
         "price": 1016.53,
         "type": "SUPPORT_ZONE",
-        "distance_pct": -1.6438965864230992,
-        "strength": 6.350181706891313,
+        "distance_pct": 1.9486510881556507,
+        "strength": 6.507161304620871,
         "touches": 1,
         "zone_low": 1016.123388,
         "zone_high": 1016.936612,
-        "has_15m": false
-      },
-      {
-        "name": "sr_resistance_zone",
-        "price": 1029.88,
-        "type": "RESISTANCE_ZONE",
-        "distance_pct": -0.35219444229428465,
-        "strength": 6.182560032653874,
-        "touches": 1,
-        "zone_low": 1029.4680480000002,
-        "zone_high": 1030.291952,
         "has_15m": true
       },
       {
         "name": "sr_resistance_zone",
-        "price": 1027.49,
+        "price": 1063.89,
         "type": "RESISTANCE_ZONE",
-        "distance_pct": -0.5834429909435723,
-        "strength": 5.56396862321666,
+        "distance_pct": 6.698425433757915,
+        "strength": 6.348396954083855,
         "touches": 1,
-        "zone_low": 1027.079004,
-        "zone_high": 1027.900996,
+        "zone_low": 1063.4644440000002,
+        "zone_high": 1064.315556,
+        "has_15m": true
+      },
+      {
+        "name": "sr_resistance_zone",
+        "price": 989.81,
+        "type": "RESISTANCE_ZONE",
+        "distance_pct": -0.7311202487212953,
+        "strength": 5.777831345160605,
+        "touches": 1,
+        "zone_low": 989.4140759999999,
+        "zone_high": 990.205924,
         "has_15m": false
       },
       {
         "name": "sr_support_zone",
-        "price": 1025.34,
+        "price": 1002.35,
         "type": "SUPPORT_ZONE",
-        "distance_pct": -0.7914699280130111,
-        "strength": 5.256408938828461,
+        "distance_pct": 0.5265269280914753,
+        "strength": 5.028608533293407,
         "touches": 1,
-        "zone_low": 1024.929864,
-        "zone_high": 1025.7501359999999,
+        "zone_low": 1001.94906,
+        "zone_high": 1002.75094,
         "has_15m": false
       },
       {
-        "name": "sr_support_zone",
-        "price": 1027.44,
-        "type": "SUPPORT_ZONE",
-        "distance_pct": -0.5882808266893691,
-        "strength": 4.542545445156701,
+        "name": "sr_resistance_zone",
+        "price": 1010.45,
+        "type": "RESISTANCE_ZONE",
+        "distance_pct": 1.3388827600040232,
+        "strength": 4.802751449805058,
         "touches": 1,
-        "zone_low": 1027.0290240000002,
-        "zone_high": 1027.850976,
+        "zone_low": 1010.04582,
+        "zone_high": 1010.85418,
+        "has_15m": false
+      },
+      {
+        "name": "sr_resistance_zone",
+        "price": 1013.11,
+        "type": "RESISTANCE_ZONE",
+        "distance_pct": 1.6056564035703547,
+        "strength": 4.540603446937915,
+        "touches": 1,
+        "zone_low": 1012.704756,
+        "zone_high": 1013.515244,
         "has_15m": false
       },
       {
         "name": "largest_bid_wall",
-        "price": 1033,
+        "price": 997,
         "type": "ORDERBOOK_BID_LIQUIDITY",
-        "distance_pct": -0.05031349175632638
+        "distance_pct": -0.01002908434459826
       },
       {
         "name": "largest_ask_wall",
-        "price": 1033.52,
+        "price": 997.66,
         "type": "ORDERBOOK_ASK_LIQUIDITY",
-        "distance_pct": 0
+        "distance_pct": 0.05616287232974582
       }
     ],
     "hybrid_arbitration": {
@@ -4957,123 +5312,134 @@
       "mode": "STREAM_FIRST_LIQUIDITY_ARBITRATION",
       "tape": {
         "ready": true,
-        "side": null,
-        "age_seconds": 0,
-        "delta": 0.765010612656042,
-        "late_delta": 0.4540337711069418,
-        "book": -0.33447111263610324,
+        "side": "LONG",
+        "age_seconds": 6.294,
+        "delta": 0.1297205035203755,
+        "late_delta": 0.05429553264604811,
+        "book": 0.08174447657906435,
         "source": "ZEC_PERSISTENT_WS_12S",
-        "last_mid": 1034.4650000000001
+        "last_mid": 997.105
       },
       "selected_lane": null,
-      "reason": "WAIT_FRESH_DIRECTIONAL_TAPE",
-      "range": null,
+      "reason": "WAIT_ST5_OPPOSITION_QUALITY",
+      "range": {
+        "qualified": true,
+        "reason": "BOUNDED_TWO_SIDED_15M_RANGE",
+        "rail_high": 1045.06,
+        "rail_low": 977,
+        "width_atr": 5.79513807761893,
+        "efficiency": 0.3652748236874516,
+        "slope": -0.21809110093262732,
+        "high_tests": 2,
+        "low_tests": 3,
+        "tolerance": 6.805999999999995
+      },
       "sweep": null,
       "source": "PERSISTENT_WS_OBSERVED_EXTREME_PLUS_CLOSED_1M_RECLAIM",
       "native_preserved": false
     },
     "data_context": {
-      "last_price": 1033.52,
-      "spread_bps": 0.09675718301128582,
-      "realized_volatility_bps": 221.5315896109272,
+      "last_price": 997.1,
+      "spread_bps": 0.10029034053576008,
+      "realized_volatility_bps": 92.72529300212105,
       "moving_averages_1m": {
-        "ma50": 1037.5590000000002,
-        "ma100": 1035.1838000000002,
-        "ma200": 1032.5404500000002
+        "ma50": 989.8988,
+        "ma100": 989.2965999999998,
+        "ma200": 999.7691500000005
       },
-      "technical_last_closed_1m_close": 1034.29,
+      "technical_last_closed_1m_close": 997.02,
       "persistent_ws_microstructure": {
         "status": "ok",
         "version": "ZEC_PERSISTENT_WS_MICROSTRUCTURE_V1_44_0_4_3_FRESH_WINDOW_CANONICAL_TRADE_FIX_FAKE_IMPULSE_VETO_2026_10_08",
-        "generated_at_ms": 1798755509272,
+        "generated_at_ms": 1798772048801,
         "window_ms": 12000,
         "book_samples": 118,
-        "trade_count": 95,
-        "raw_trade_count": 95,
-        "canonical_trade_count": 95,
+        "trade_count": 76,
+        "raw_trade_count": 76,
+        "canonical_trade_count": 76,
         "invalid_trade_rows": 0,
         "duplicate_trade_rows": 0,
-        "late_trade_count": 23,
-        "valid_trade_volume": 27797,
-        "late_trade_volume": 2132,
+        "late_trade_count": 59,
+        "valid_trade_volume": 9374,
+        "late_trade_volume": 4365,
         "trade_normalization": "CANONICAL_OKX_WS_V2_SZ_SIZE_CASE_INSENSITIVE_SIDE_LEGACY_MIGRATION",
         "trade_delta_ready": true,
         "late_delta_ready": true,
-        "avg_book_imbalance": -0.33447111263610324,
-        "positive_book_fraction": 0.23728813559322035,
-        "negative_book_fraction": 0.7627118644067796,
-        "avg_spread_bps": 0.09665899286471044,
-        "max_spread_bps": 0.09668514964435244,
-        "avg_microprice_edge_bps": -0.024155759045636615,
-        "trade_delta_ratio": 0.765010612656042,
-        "second_half_delta_ratio": 0.4540337711069418,
-        "price_drift_bps": 1.7403326936027406,
-        "first_mid": 1034.2849999999999,
-        "last_mid": 1034.4650000000001,
+        "avg_book_imbalance": 0.08174447657906435,
+        "positive_book_fraction": 0.5932203389830508,
+        "negative_book_fraction": 0.4067796610169492,
+        "avg_spread_bps": 0.10028980469799958,
+        "max_spread_bps": 0.10030039969700158,
+        "avg_microprice_edge_bps": 0.008983882135135539,
+        "trade_delta_ratio": 0.1297205035203755,
+        "second_half_delta_ratio": 0.05429553264604811,
+        "price_drift_bps": 0.4011774558325045,
+        "first_mid": 997.065,
+        "last_mid": 997.105,
         "observed_minute_extremes": [
           {
-            "start_ms": 1798755060000,
-            "low": 1030,
-            "high": 1032.74,
-            "first_seen_ms": 1798755060171,
-            "last_seen_ms": 1798755119996
+            "start_ms": 1798771620000,
+            "low": 994.6,
+            "high": 996.4,
+            "first_seen_ms": 1798771620015,
+            "last_seen_ms": 1798771679840
           },
           {
-            "start_ms": 1798755120000,
-            "low": 1031.7,
-            "high": 1033.42,
-            "first_seen_ms": 1798755120209,
-            "last_seen_ms": 1798755179850
+            "start_ms": 1798771680000,
+            "low": 994.83,
+            "high": 996.79,
+            "first_seen_ms": 1798771680009,
+            "last_seen_ms": 1798771739404
           },
           {
-            "start_ms": 1798755180000,
-            "low": 1032.65,
-            "high": 1034.99,
-            "first_seen_ms": 1798755180206,
-            "last_seen_ms": 1798755239142
+            "start_ms": 1798771740000,
+            "low": 996.2,
+            "high": 997.6,
+            "first_seen_ms": 1798771740190,
+            "last_seen_ms": 1798771799993
           },
           {
-            "start_ms": 1798755240000,
-            "low": 1033.74,
-            "high": 1035.72,
-            "first_seen_ms": 1798755240095,
-            "last_seen_ms": 1798755299720
+            "start_ms": 1798771800000,
+            "low": 996.04,
+            "high": 997.06,
+            "first_seen_ms": 1798771800264,
+            "last_seen_ms": 1798771859997
           },
           {
-            "start_ms": 1798755300000,
-            "low": 1032.82,
-            "high": 1034.8,
-            "first_seen_ms": 1798755300589,
-            "last_seen_ms": 1798755359478
+            "start_ms": 1798771860000,
+            "low": 996.25,
+            "high": 998.45,
+            "first_seen_ms": 1798771860134,
+            "last_seen_ms": 1798771919375
           },
           {
-            "start_ms": 1798755360000,
-            "low": 1032.59,
-            "high": 1034.8,
-            "first_seen_ms": 1798755360505,
-            "last_seen_ms": 1798755419921
+            "start_ms": 1798771920000,
+            "low": 996.29,
+            "high": 998.33,
+            "first_seen_ms": 1798771920406,
+            "last_seen_ms": 1798771979998
           },
           {
-            "start_ms": 1798755420000,
-            "low": 1032.32,
-            "high": 1034.92,
-            "first_seen_ms": 1798755420017,
-            "last_seen_ms": 1798755479120
+            "start_ms": 1798771980000,
+            "low": 996.64,
+            "high": 997.35,
+            "first_seen_ms": 1798771980306,
+            "last_seen_ms": 1798772039494
           },
           {
-            "start_ms": 1798755480000,
-            "low": 1033.52,
-            "high": 1034.82,
-            "first_seen_ms": 1798755480405,
-            "last_seen_ms": 1798755509030
+            "start_ms": 1798772040000,
+            "low": 997,
+            "high": 997.34,
+            "first_seen_ms": 1798772040405,
+            "last_seen_ms": 1798772048621
           }
         ],
         "no_extra_market_fetches": true,
         "no_extra_websocket_sessions": true
       },
-      "persistent_ws_microstructure_age_seconds": 0,
-      "persistent_ws_microstructure_source": "DURABLE_OBJECT_LIVE_REFRESH",
-      "persistent_ws_microstructure_refresh_attempted": true,
+      "persistent_ws_microstructure_age_seconds": 6.294,
+      "persistent_ws_microstructure_source": "D1_CACHE",
+      "persistent_ws_microstructure_refresh_attempted": false,
       "persistent_ws_microstructure_refresh_error": null
     },
     "liquidity_aware_entry_gate": {
@@ -5174,7 +5540,7 @@
       "soft_stop_breach_checks": 0,
       "active_tp1": null,
       "opened_at": null,
-      "closed_at": "2026-12-30T21:15:08.000Z",
+      "closed_at": "2027-01-01T02:37:08.000Z",
       "close_reason": "SETUP_INVALIDATED",
       "just_closed_reason": null
     },
